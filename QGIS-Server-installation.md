@@ -130,3 +130,9 @@ Unfortunately nginx does not support variable expansion in fastcgi_pass directiv
 If you worry enough about security, run trac instances under separate users.
 
 Another way to run trac as a FCGI external application is offered in ticket [#T6224](http://trac.edgewall.org/ticket/6224)
+
+------
+
+### Additional resources of fast_cgi with nginx:
+
+   * http://nginx.org/en/docs/http/ngx_http_fastcgi_module.html
