@@ -12,8 +12,12 @@ To setup QGIS Server with Apache 2 mod_fastcgi, the following packages are requi
 
 Note that libapache2-mod-fcgid and libapache2-mod-fastcgi are different packages and require different configurations.
 
+
+### Scratch notes for figuring out an appropriate nginx config:
+
+Noticing how the QGIS server users `mod_fastcgi` with Appache, we are currently searching the internet to see if we can find some clues for now to configure our nginx settings to work for QGIS.  The followings notes come from the documentation and discussions around `trac`.  These materials are for reference (and re-editing) only.
   
-### [Trac with FastCGI](https://trac.osgeo.org/qgis/wiki/TracFastCgi)
+#### [Trac with FastCGI](https://trac.osgeo.org/qgis/wiki/TracFastCgi)
 
 FastCGI interface allows Trac to remain resident much like with mod_python. It is faster than external CGI interfaces which must start a new process for each request. However, unlike mod_python, FastCGI supports  Apache SuEXEC, i.e. run with different permissions than web server. Additionally, it is supported by much wider variety of web servers. 
 
