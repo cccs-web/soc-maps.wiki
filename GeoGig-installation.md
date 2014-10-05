@@ -1,4 +1,3 @@
-
 As this is beta software, we recommend keeping it under the relevant user rather than making it system wide.
 
 Steps to install:
@@ -21,9 +20,7 @@ Steps to install:
 
 **...and that's it!** 
 
-To verify that geogig is installed:
-
-    * `geogig --version`
+To verify that geogig is installed, run the command `geogig --version`
 
 ```
          Project Version : 1.0-beta1
