@@ -116,12 +116,10 @@ trac@trac.example ~ $ ./trac-standalone-fcgi.py
 
 The above assumes that:
 
-    There is a user named 'trac' for running trac instances and keeping trac environments in its home directory.
-    /home/trac/instance contains a trac environment
-    /home/trac/htpasswd contains authentication information
-    /home/trac/run is owned by the same group the nginx runs under
-        and if your system is Linux the /home/trac/run has setgid bit set (chmod g+s run)
-        and patch from ticket #T7239 is applied, or you'll have to fix the socket file permissions every time 
+ * There is a user named 'trac' for running trac instances and keeping trac environments in its home directory.
+ * `/home/trac/instance` contains a trac environment
+ * `/home/trac/htpasswd` contains authentication information
+ * `/home/trac/run` is owned by the same group the nginx runs under and if your system is Linux the `/home/trac/run` has setgid bit set (chmod g+s run) and patch from ticket #T7239 is applied, or you'll have to fix the socket file permissions every time 
 
 Unfortunately nginx does not support variable expansion in fastcgi_pass directive. Thus it is not possible to serve multiple trac instances from one server block.
 
