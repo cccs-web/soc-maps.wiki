@@ -1,7 +1,7 @@
 Welcome to the soc-maps wiki!
 
 
-## CCCS Progress Toward a Coherent System of Managing and Publishing Geospatial Information
+## Toward a Coherent System of Managing and Publishing Geospatial Information
 
 
 ### Managing Spatial Data Repositories -- Initial Approach and Legacy Issues
