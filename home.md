@@ -40,18 +40,20 @@ CCCS needs to create GeoGig repositories for 'public' data and for each of our o
 
 Progress in this regard is as follows:
 
-   1. We have installed GeoGig to our data server:<br />
-geogig@ip-10-167-186-14:/home/aaron$ geogig version
-		Project Version : 1.0-beta1
-		Build Time : August 14, 2014 at 17:44:46 ART
-		Build User Name : Gabriel Roldan
-		Build User Email : gabriel.roldan@gmail.com
-		Git Branch : r1.0-beta1
-		Git Commit ID : 9aae709f4f451802a09c14293c92a46372c868bd
-		Git Commit Time : August 14, 2014 at 17:43:33 ART
-		Git Commit Author Name : Gabriel Roldan
-		Git Commit Author Email : gabriel.roldan@gmail.comG
-		Git Commit Message : Set version to 1.0-beta1
+   1. We have installed GeoGig to our data server:
+
+        geogig@ip-10-167-186-14:/home/aaron$ geogig version
+        Project Version : 1.0-beta1
+        Build Time : August 14, 2014 at 17:44:46 ART
+        Build User Name : Gabriel Roldan
+        Build User Email : gabriel.roldan@gmail.com
+        Git Branch : r1.0-beta1
+        Git Commit ID : 9aae709f4f451802a09c14293c92a46372c868bd
+        Git Commit Time : August 14, 2014 at 17:43:33 ART
+        Git Commit Author Name : Gabriel Roldan
+        Git Commit Author Email : gabriel.roldan@gmail.comG
+        Git Commit Message : Set version to 1.0-beta1
+
    1.  We have enabled the user 'geogig' to call the geogig application by adding the PATH variable to the user's `/bashrc` file/
    1. We created a DNS entry to link traffic coming in from http://geogig.crossculturalconsult.com to our desired geogig server
 
