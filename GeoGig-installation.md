@@ -1,20 +1,27 @@
-As this is beta software, we recommend keeping it under the relevant user rather than making it system wide.
+As a beta software, it is advisable to install per user rather than making it system-wide.
 
-Steps to install:
+*Dependencies:*
+* Java 7 or above
 
-1. Create GeoGig folder somewhere meaningful to you within the account of the user that will be utilising the application:
-    * `cccs@server:~$ mkdir geogig`
+
+*Steps to install:*
 
 1. If you don't already have Java (at Java 7 or above), install a [Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html). 
 
-1. Download GeoGig and unzip to your installation directory
-    * grab the latest release from http://geogig.org
-    * unzip. e.g. `unzip geogig-cli-app-1.0-beta1.zip`
 
-2. `echo` your PATH variable into the user's `.bashrc`
+1. Create GeoGig folder somewhere meaningful within the applicaton user account:
+    * `cccs@server:~$ mkdir geogig`
+
+1. Download GeoGig and unzip to your installation directory:
+    * `cd geogig && wget http://sourceforge.net/projects/geogig/files/latest/download`
+
+1. Unzip:
+    * `unzip geogig-cli-app-1.0-beta1.zip`
+
+1. `echo` your PATH variable into the user's `.bashrc`
     * `echo 'PATH="$PATH:~/geogig/bin"' >> .bashrc`
 
-3. Verify that your PATH was written appropriately:
+1. Verify that your PATH was written appropriately:
     * `. .bashrc`
         * NOTE: the dot command `.` simply executes or opens a file
 
