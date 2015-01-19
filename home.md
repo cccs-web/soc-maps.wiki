@@ -8,15 +8,8 @@ Welcome to the soc-maps wiki!
 
 CCCS maintains a separate geospatial data repositories for publicly-available data that can be displayed on the [CCCS website](http://crossculturalconsult.com/) and distinct from data specific to each of our client projects (which typically include a mixture of of both public and proprietary data sources). CCCS' archive of publicly-available data is currently managed via ['GitHub'](https://github.com/cccs-web) <i class="fa fa-github"></i> at [/cccs-web/soc-maps/](https://github.com/cccs-web/soc-maps).
 
-Private client data is managed independently and presented on cloned version of the CCCS website.  To maintain the greatest control of client data (as well as privacy with regard to our client-specific work), we managed client-project repositories on CCCS web-servers, using the 'Gitlab' software package to facilitate graphical user interface (GUI) management and of repository version-controlling.  The 'Gitlab' software also includes a wiki platform to maintain meta-level discussion of the project and file system, as well as a task "ticketing" system for raising work requests ("issues") assigning these requests, and tracking request completion.
+Our first, most fundamental, challenge with regard to data management related to how to store and link GIS data (and databases) to best ensure that data are appropriately managed, version-controlled, stored and shared across projects. We wish to avoid excessive and un-tracked branching of information. Related to this challenge are decisions about data storage formats. Most GIS data we receive come in the form of shapefiles. To archive these data (and to preserve along with them the associated meta-data, including 'original' file names and name of the data source), CCCS is currently using [postgreSQL](http://www.postgresql.org/).  Our idea is that using databases to manage shapefiles will also facilitate better interoperability and referential integration with other data types. Among other database applications, postgreSQL is arguably best suited for management of spatial data. The merits of the added efforts of database utilization, however, are not a matter about which CCCS is sufficiently informed at this moment in time.
 
-As indicated above, CCCS wishes for all work to be viewable easily within the [CCCS website](http://crossculturalconsult.com/) [https://github.com/cccs-web] as a unified "user environment" for technical writers as well as for clients.
-
-CCCS clients have cloned versions of CCCS' data management and web-publishing infrastructure <i class="fa fa-git-square"></i> to allow for self-contained "data dumps" to be provided to clients so that they can be spun-up as unique machines. 
-
-Our first, most fundamental, challenge with regard to data management related to how to store and link GIS data (and databases) to best ensure that data are appropriately managed, version-controlled, stored and shared across projects. We wish to avoid excessive and un-tracked branching of information.
-
-A related issue is the format for data storage. Most GIS data we receive come in the form of shapefiles. To archive these data (and to preserve along with them the associated meta-data, including 'original' file names and name of the data source), CCCS is currently using [postgreSQL](http://www.postgresql.org/).  Our idea is that using databases to manage shapefiles will also facilitate better interoperability and referential integration with other data types. Among other database applications, postgreSQL is arguably best suited for management of spatial data. The merits of the added efforts of database utilization, however, are not a matter about which CCCS is sufficiently informed at this moment in time.
 
 
 #### Initial Approach and Current Standing
@@ -24,59 +17,72 @@ A related issue is the format for data storage. Most GIS data we receive come in
 
 **CCCS' online repositories**
 
-As CCCS makes greater use of geospatial analysis to support our work in the field of social impact assessment, we would like to have an easy way to showcasing our work.  We therefore commissioned work to on a web mapping software application that extends our Django-based web framework, which CCCS hosts at [crossculturalconsult.com](http://crossculturalconsult.com), to facilitate the production of cartographic data visualizations.
-
 CCCS' early development work utilized GitHub to version-control both the web mapping software application as well as the spatial data that we intended to referenced by that application: [/cccs-web/soc-maps/](https://github.com/cccs-web/soc-maps).  While this approach made it convenient for simultainiously sharing both spatial data and the applications' code base within one repository to our various developers and application users, both CCCS' IT expert, [Paul Whipp](http://www.paulwhippconsulting.com/), and our GIS consultants, [Kartoza Pty.](http://kartoza.com/), recommended against this 'combined' approach. The Git version-control system is non-optimal for management of spatial data primarily because repository size for such data tends to grow too large for Git to be effective [e.g., one tends to start encountering timeout errors when cloning and pulling larger repositories, and the system may not be able to manage any single file over 2 gigabytes in size (such as a a dump of a spatial database)].
+
+---
+
+!!!
+The reason for my suggestion to use GeoGig is that Git doesn't make a very good platform for versioning geospatial data unless it is in some plain text format like GML (geographic markup language) or CSV.
+!!!
+
+---
+
+!!!
+Also the raster data in your git repo is very large and makes working with git awkward. 
+!!!
+
+---
+
 
 Following the advice of our consultants, CCCS adopted an alternative system for sharing spatial data using [BTSync](https://www.btsync.com/en/).  While this approach has the advantage of allowing us to share larger-sized repositories of spatial data outside of Git, it has the disadvantage of creating parallel data sources (i.e., the shared BTSync repository on the client side and the sever-side 'production' repository.  Another disadvantage of the BTSync approach is that data are not version controlled.  We therefore view the BTSync data-management approach as a 'temporary' solution.
 
+CCCS and Kartoza Pty have settled on using the ['GeoGig'](http://geogig.org/) platform (formerly GeoGit) for distributed version-control of shapefile data&mdash;for the vector datasets. The GeoGig software allows users to import raw geospatial data (currently from Shapefiles, PostGIS or SpatiaLite).
 
-**Data Storage**
 
-With regard to the creation and management of geospatial data in database format, Kartoza Pt scripted database imports for CCCS' public repository (as well as one of our client project repositories).
 
-The script looks for data in the folder `/home/sync/cccs-maps/`, which refers to the [BTSync](https://www.btsync.com/en/) repositorty noted above.
+
+**GeoSpatial Data Storage**
+
+With regard to the creation and management of geospatial data in database format, Kartoza Pty. scripted database imports for CCCS' public repository (as well as one of our client project repositories).
+
+The script looks for data in the folder `/home/sync/cccs-maps/`, which refers to the [BTSync](https://www.btsync.com/en/) repository noted above.
 
 CCCS' public data is stored in the designated sub-directory: `/home/sync/cccs-maps/public` [15.0 GB].
 
 The shapefiles folder was located in `/home/sync/map-app/source_material/shapefiles/`
 
-In its initial formulation, this import script loaded shapefile data into a [postgreSQL](http://www.postgresql.org/) that was, in turn, embeded within a [Docker container](https://www.docker.com/) [^1]
+In its initial formulation, this import script loaded shapefile data into a [postgreSQL](http://www.postgresql.org/) that was, in turn, embedded within a [Docker container](https://www.docker.com/) [^1]
 
 [**NOTE^1:** Docker is a software application that CCCS has requested be eliminated from our software application stack.]
-
 
 CCCS has since dumped these databases from within Docker and imported them directly to our server's postgreSQL data&mdash;renaming them in the process to:
 
    * [cccs_gis]()
 
-   * [clientname_gis]()
+   * [clientname_gis]() [^2]
+
+[NOTE^2: The docker-oriented [data import script for our client project](http://gitlab.crossculturalconsult.com/abadi/esms-maps/blob/master/loader.sh) returned numerous errors.  It is unclear if the data we are seeing is the same as what Kartoza is seeing.  Also !!! `*.lyr` files !!! .]
 
 These copies of these database dumps are available via their respective repositories (linked above).
-
-**PLEASE NOTE:** The docker-oriented shapefile data import script.
-
-
-In sum: All of the previous data are in the sync drive. Much more data are added.  I started moving the files to get them to correspond better to the script, but 
-
-
----
-
-
-I remain a bit behind with my local testing of the docker application.  Please excuse me.  I have a major deliverable to our client on Monday, so it will be hard for me to dedicate much time and concentration before then.
-
-
----
 
 
 
 #### Overcoming Challenges&mdash;Next Steps
 
-CCCS and Kartoza Pty continue to explore options for spatial data management. We have tentatively settled on using the ['GeoGig'](http://geogig.org/) platform for distributed version-control of shapefile data. The GeoGig software allows users to import raw geospatial data (currently from Shapefiles, PostGIS or SpatiaLite).
 
 ---
 
-Can I add a few more moving parts into the conversation? I have had a play around with your spatial datasets and my first recommendation is that you actually don't store these in Git, but in GeoGig [1] (formerly GeoGit) for the vector datasets and as a private btsync [2] share for the raster data. The reason for my suggestion to use GeoGig is that Git doesnt make a very good platform for versioning geospatial data unless it is in some plain text format like GML (geographic markup language) or CSV. Also the raster data in your git repo is very large and makes working with git awkward. I spent a bit of time making a diagram showing how I see the high level architecture working (attached). Yes there would be a bit of pushing and pulling between repos and branches but I think that is fine and just normal modus operandi for working in Git.
+Can I add a few more moving parts into the conversation? I have had a play around with your spatial datasets and my first recommendation is that you actually don't store these in Git, but in GeoGig [1] (formerly GeoGit) 
+
+
+for the vector datasets and as 
+
+a private btsync [2] for the raster data.
+
+
+The reason for my suggestion to use GeoGig is that Git doesn't make a very good platform for versioning geospatial data unless it is in some plain text format like GML (geographic markup language) or CSV. Also the raster data in your git repo is very large and makes working with git awkward. I spent a bit of time making a diagram showing how I see the high level architecture working (attached).
+
+Yes there would be a bit of pushing and pulling between repos and branches but I think that is fine and just normal modus operandi for working in Git.
 
 As far as working against CCCSs git repo, I think that sounds just fine. We will make a fork in Github and make pull requests to your repo. Hopefully my diagram will make it clear if I understand your intention well enough and will relay what I am thinking too. Feel free to tweak it if needed using the link I have provided below [3].
 
@@ -114,60 +120,26 @@ Remaining tasks to get the GeoGig set-up working are:
    1. We need to import existing data into GeoGig.  While the GeoGig documentation suggests that it is possible to import postgreSQL data as well as shapefiles, it remains unclear to CCCS how such imports are to occur.  That is, what happens if we import both a postgreSQL data base as well as shapefiles?  Does GeoGig automatically re-structure the data and allow us to re-export these files as a single postgreSQL database, or does it keep each file entity separate? Would the GeoGig system act as the database, or is it used only to version control changes to a database?  Does GeoGig also allow us to manage regular data tables, such as socio-economic and cenus data? We'd like some coaching and tutorials on how data management should occur with GeoGig as our version-control system.roject- specific requests. 
 
 
-### Team Integration and Workflow
-
-Another challenge that CCCS would like to resolve in the near term is the formalization of an appropriate communication protocol and team data management workflow.
-
-Currently, Kartoza is managing CCCS-related development via a [private repository hosted on GitHub](https://github.com/kartoza/cccs).  CCCS and Kartoza agreed to this approach to allow Kartoza to use maintain regular use of their `waffle.io` '[scrum](http://en.wikipedia.org/wiki/Scrum_%28software_development%29)' workflow.  CCCS and Kartoza also agreed that CCCS would raise issues related to map application development on [/cccs-web/soc-maps/](https://github.com/cccs-web/soc-maps), and that particular stylization and customization requests for our client projects would be managed via their respective, private directories hosted on GitLabs.
-
----
 
 
-For tasking you can file your tickets directly on the soc-maps project and view them here on waffle:
+...issues harken back to the previous conversiona about choice of repositories, and extending the conversation above with regard to the use of btsync [2] for data-sharing.
 
-https://waffle.io/cccs-web/soc-maps
-
-I suggest to add as many requirements as you can currently think of into the issue tracker to start with and then we will use normal SCRUM workflows to group the work into sprints and work through the issues assigned to that sprint. 
-
----
-
-As discussed, we'd like all coding and development work related to extending and improving the application to occur on the CCCS-web GitHub master (https://github.com/cccs-web/soc-maps), and we will cascade this work down to our client project sites, including CCCS-Abadi (http://gitlab.crossculturalconsult.com/abadi/esms-maps).
-
-Since we will need to discuss Abadi-specific issues from time to time, please instruct me about where these discussions should occur.  Tim noted that waffle.io doesn't connect to GitLabs, so perhaps the solution is to invite CCCS to join your private branch of the Abadi folk?
-
-Otherwise, we will raise issues to the CCCS-web/soc-maps/ GitHub repository (https://github.com/cccs-web/soc-maps), as previously agreed.
+- how does the import / integration work with GeoGigg?
+- raster data.
 
 
-...
-
-Going forward, however, I was considering just developing the mapping application on GitHub.  My idea was to keep all development of the application public.  To work on the Abadi Project, we would just pull and merge changes from the CCCS website (and public map application) to the private Abadi site, where we would do the work of styling / visualizing their proprietary data.  In this way, CCCS could host publicly some of the work (like visualizing population data and public socio-economic indicators) while keeping private data private (like the locations site facilities).
-
-This potentially means a bit of extra headache to pull into (and out of) the Abadi repository, but it would allow us to maintain a robust record of the application development process tied to the CCCS GitHub account.
-
----
-
-
-Unfortunately, this approach has not lent itself to effective communication. The issue we assign on `/cccs-web/soc-maps` sometimes go unanswered for a long period of time. CCCS is not always aware of the questions being raised on [/kartoza/cccs/](https://github.com/kartoza/cccs/), and activity there appears to have stalled out as of early November. Our email correspondences appear to sometimes get 'lost in the mix', which appears to have resulted in work being carried out on issues that we asked be put on hold in favor of more pressing concerns.
-
-Going forward, CCCS hopes to channel all our development discussions through `/cccs-web/soc-maps` for issues related to application development, and to our respective client project repositories (e.g. [/abadi/esms-maps/](gitlab.crossculturalconsult.com/abadi/esms/)) for client- and project- specific requests. 
-
-
-===
-
-
-In a previous email, Gavin raised the following:
-
-> How would you like to handle data editing, adding new data (like demographics) etc.? I see us establishing the infrastructure and SOPs (standard operating procedures) and facilitating your being able to do it yourselves. Such a workflow might be:
-
-> You obtain new data -> use tools incl QGIS and PostGIS to work the data into your local PostGIS database (your 'develop' branch) -> import changes into geogig once you're happy (= git add) -> commit -> push -> merge with 'master' -> export from geogig to PostGIS on the server such that the server database version that is supporting the web maps is always canonical.
-
-> And I propose that we have a public geogig repo that maps to the PostGIS public schema and a separate, private one for the abadi schema. 
-
-This sound very good to us, thank you. Let's please name both repos according to project, hence something like 'CCCS/soc-maps' (public) and 'Abadi/esms-maps' (private).
-
+GIT-ANNEX
 
 
 ### CCCS Web Map Publishing Application&mdash;Concept
+
+
+As CCCS makes greater use of geospatial analysis to support our work in the field of social impact assessment, we would like to have an easy way to showcasing our work.  We therefore commissioned work to on a web mapping software application that extends our Django-based web framework, which CCCS hosts at [crossculturalconsult.com](http://crossculturalconsult.com), to facilitate the production of cartographic data visualizations.
+
+As indicated above, CCCS wishes for all work to be viewable easily within the [CCCS website](http://crossculturalconsult.com/) [https://github.com/cccs-web] as a unified "user environment" for technical writers as well as for clients.
+
+CCCS clients have cloned versions of CCCS' data management and web-publishing infrastructure <i class="fa fa-git-square"></i> to allow for self-contained "data dumps" to be provided to clients so that they can be spun-up as unique machines. 
+Private client data is managed independently and presented on cloned version of the CCCS website.  To maintain the greatest control of client data (as well as privacy with regard to our client-specific work), we managed client-project repositories on CCCS web-servers, using the 'Gitlab' software package to facilitate graphical user interface (GUI) management and of repository version-controlling.  The 'Gitlab' software also includes a wiki platform to maintain meta-level discussion of the project and file system, as well as a task "ticketing" system for raising work requests ("issues") assigning these requests, and tracking request completion.
 
 Our second major challenge relates to how to present geospatial data in "published" formats (including publishing as text to both the web and to printed documents).
 
@@ -428,6 +400,59 @@ One other thing not touched on above is data versioning. This is where GeoGig co
 
 
 ...
+
+
+
+### Team Integration and Workflow
+
+Another challenge that CCCS would like to resolve in the near term is the formalization of an appropriate communication protocol and team data management workflow.
+
+Currently, Kartoza is managing CCCS-related development via a [private repository hosted on GitHub](https://github.com/kartoza/cccs).  CCCS and Kartoza agreed to this approach to allow Kartoza to use maintain regular use of their `waffle.io` '[scrum](http://en.wikipedia.org/wiki/Scrum_%28software_development%29)' workflow.  CCCS and Kartoza also agreed that CCCS would raise issues related to map application development on [/cccs-web/soc-maps/](https://github.com/cccs-web/soc-maps), and that particular stylization and customization requests for our client projects would be managed via their respective, private directories hosted on GitLabs.
+
+---
+
+
+For tasking you can file your tickets directly on the soc-maps project and view them here on waffle:
+
+https://waffle.io/cccs-web/soc-maps
+
+I suggest to add as many requirements as you can currently think of into the issue tracker to start with and then we will use normal SCRUM workflows to group the work into sprints and work through the issues assigned to that sprint. 
+
+---
+
+As discussed, we'd like all coding and development work related to extending and improving the application to occur on the CCCS-web GitHub master (https://github.com/cccs-web/soc-maps), and we will cascade this work down to our client project sites, including CCCS-Abadi (http://gitlab.crossculturalconsult.com/abadi/esms-maps).
+
+Since we will need to discuss Abadi-specific issues from time to time, please instruct me about where these discussions should occur.  Tim noted that waffle.io doesn't connect to GitLabs, so perhaps the solution is to invite CCCS to join your private branch of the Abadi folk?
+
+Otherwise, we will raise issues to the CCCS-web/soc-maps/ GitHub repository (https://github.com/cccs-web/soc-maps), as previously agreed.
+
+
+...
+
+Going forward, however, I was considering just developing the mapping application on GitHub.  My idea was to keep all development of the application public.  To work on the Abadi Project, we would just pull and merge changes from the CCCS website (and public map application) to the private Abadi site, where we would do the work of styling / visualizing their proprietary data.  In this way, CCCS could host publicly some of the work (like visualizing population data and public socio-economic indicators) while keeping private data private (like the locations site facilities).
+
+This potentially means a bit of extra headache to pull into (and out of) the Abadi repository, but it would allow us to maintain a robust record of the application development process tied to the CCCS GitHub account.
+
+---
+
+
+Unfortunately, this approach has not lent itself to effective communication. The issue we assign on `/cccs-web/soc-maps` sometimes go unanswered for a long period of time. CCCS is not always aware of the questions being raised on [/kartoza/cccs/](https://github.com/kartoza/cccs/), and activity there appears to have stalled out as of early November. Our email correspondences appear to sometimes get 'lost in the mix', which appears to have resulted in work being carried out on issues that we asked be put on hold in favor of more pressing concerns.
+
+Going forward, CCCS hopes to channel all our development discussions through `/cccs-web/soc-maps` for issues related to application development, and to our respective client project repositories (e.g. [/abadi/esms-maps/](gitlab.crossculturalconsult.com/abadi/esms/)) for client- and project- specific requests. 
+
+
+===
+
+
+In a previous email, Gavin raised the following:
+
+> How would you like to handle data editing, adding new data (like demographics) etc.? I see us establishing the infrastructure and SOPs (standard operating procedures) and facilitating your being able to do it yourselves. Such a workflow might be:
+
+> You obtain new data -> use tools incl QGIS and PostGIS to work the data into your local PostGIS database (your 'develop' branch) -> import changes into geogig once you're happy (= git add) -> commit -> push -> merge with 'master' -> export from geogig to PostGIS on the server such that the server database version that is supporting the web maps is always canonical.
+
+> And I propose that we have a public geogig repo that maps to the PostGIS public schema and a separate, private one for the abadi schema. 
+
+This sound very good to us, thank you. Let's please name both repos according to project, hence something like 'CCCS/soc-maps' (public) and 'Abadi/esms-maps' (private).
 
 
 
