@@ -95,14 +95,14 @@ CCCS progress with regard to enabling GeoGig on our server for shared team acces
 
 **Remaining tasks** to get the GeoGig set-up "working" for our current map-production needs are:
 
-   1. We need to configure nginx appropriately to allow us to push and pull data to each GeoGig project (this is an issue for @PaulWhipp)
+   1. We need to configure nginx appropriately to allow us to push and pull data to each GeoGig project (this is an issue for @pwhipp)
 
    1. Once GeoGig is up on the server, we then need to import all our existing data (this is an issue for Kartoza, @timlinux).  In addition to shapefiles, [it is possible to import postgreSQL data into GeoGig](http://geogig.org/workshop/workshop.html).
    * It remains unclear to CCCS what is occurring in [the GeoGig 'import' process](http://geogig.org/docs/data/import.html).  That is: What happens if we import both a postgreSQL database as well as shapefiles?  Are each of these "objects" a unique GeoGig entity, meaning that--as with our current Git-managed repositories--the shapefiles are managed *in situ* and would remain separate and distinct from any postgreSQL database entities? Or does GeoGig re-structure the data as part of its 'import' process (such as when importing data into postgresSQL] so that neither 'source'file object is relevant to GeoGig after the initial import? If the later is the case, are the challenges of importing multiple and different PostregreSQL databases into GeoGig the same as they would be for merging databases within PostregreSQL (e.g. conflicting schema names)?  Does GeoGig allow us to re-export its data as a single postgreSQL database, or does it keep each file entity separate?
 
 [*Tangentially related:* Is GeoGig linked to its own database back-end? To what extent does GeoGig system act as the database, and how does it version control changes to it's own database?]
 
-IMPORTANT: With respect to the data uploaded to postgreSQL, please remember to keep track of meta-data, including the project file name. [@PaulWhipp ideally, we'd also want some for of a script that would allow us to upload shapefile data into the [document management system](https://github.com/cccs-web/docmeta).]
+IMPORTANT: With respect to the data uploaded to postgreSQL, please remember to keep track of meta-data, including the project file name. [@pwhipp ideally, we'd also want some for of a script that would allow us to upload shapefile data into the [document management system](https://github.com/cccs-web/docmeta).]
 
    1. We'll need to improve our documentation and team understanding about GeoGig database management. As the several questions raised above indicate, CCCS current understanding of how GeoGig manages data is limited. We would like to learn more about the extent to which it is possible (and recommended) to use GeoGig to manage and version-control other data (such as census data of socio-economic indicators). We should spend some time to identify and prioritize needed tutorials and coaching sessions of data management using GeoGig as our version-control system.
 
@@ -110,85 +110,4 @@ IMPORTANT: With respect to the data uploaded to postgreSQL, please remember to k
 
 The git-annex documentation suggests that people are using it with files stored on S3 [[ex. 1](http://git-annex.branchable.com/special_remotes/S3/), [ex. 2](http://git-annex.branchable.com/tips/using_Amazon_S3/)], which can be utilized as a [VCS](http://en.wikipedia.org/wiki/Revision_control).  The challenge for our use case, I suspect, is to have raster data stored in S3 be accessible to data manipulation software such as QGIS without too much hassle (especially given that all client data must be kept private. and requiring the use of permission rules). One option that may help in this regard is to [mount S3 as a file system directory](http://juliensimon.blogspot.com/2013/08/howto-aws-mount-s3-buckets-from-linux.html). Greater investigation into the implications is needed before pursuing this option.
 
-### CCCS Web Map Publishing Application&mdash;Concept
-
-
-As CCCS makes greater use of geospatial analysis to support our work in the field of social impact assessment, we would like to have an easy way to showcasing our work.  We therefore commissioned work to on a web mapping software application that extends our Django-based web framework, which CCCS hosts at [crossculturalconsult.com](http://crossculturalconsult.com), to facilitate the production of cartographic data visualizations.
-
-As indicated above, CCCS wishes for all work to be viewable easily within the [CCCS website](http://crossculturalconsult.com/) [https://github.com/cccs-web] as a unified "user environment" for technical writers as well as for clients.
-
-CCCS clients have cloned versions of CCCS' data management and web-publishing infrastructure <i class="fa fa-git-square"></i> to allow for self-contained "data dumps" to be provided to clients so that they can be spun-up as unique machines. 
-Private client data is managed independently and presented on cloned version of the CCCS website.  To maintain the greatest control of client data (as well as privacy with regard to our client-specific work), we managed client-project repositories on CCCS web-servers, using the 'Gitlab' software package to facilitate graphical user interface (GUI) management and of repository version-controlling.  The 'Gitlab' software also includes a wiki platform to maintain meta-level discussion of the project and file system, as well as a task "ticketing" system for raising work requests ("issues") assigning these requests, and tracking request completion.
-
-Our second major challenge relates to how to present geospatial data in "published" formats (including publishing as text to both the web and to printed documents).
-
-
-At present, we would like to engage the help of a mapping expert help us develop and deploy a web mapping application to rapidly and readily visualize geospatial information. Indicative operations include: uploading and presenting shapefiles, toggling on and off data layers, customizing colors and transparencies, ordering and editing information and data tables, and creating dynamic means of visualizing data, such as depicting relative size of village population that dynamically scale to zoom levels. Specific issues and requests will be issued via GitHub: https://github.com/cccs-web/core/. Web application development will be in the public domain, but all client data shared for this assignment is considered strictly confidential.
-
-...
-
-
-CCCS needs to present many complex annotated maps. These maps require interactive features akin to google maps where layers are shown/hidden, features are highlighted and spatial analysis may be performed.
-
-We need to have multiple qgs projects and their datasources present as distinct, separate layered maps much as they do in QGIS desktop in a web browser. These maps will ideally be embedded in other html page content.
-
-when clicking on 'view', the user is taken to a layered map more like the one that I believe should be presented in the QGIS-Web-Client rather than a single png tile layer of the project file.
-
----
-
-
-1. Integrate with our current Django web environment
- * INITIAL: Leaflet / OL3
-        * QUESTION:
-
-1. Allow reproducible installation for anyone cloning our repos with limited knowledge of code
- * INITIAL: primarily through ready to run docker containers and some help docs.
- * CHANGED TO: python module, virtualenv, pip install, clear documentation
-
-1. Load quickly on client browsers
-   * Mapproxy - we would need to pretile / cache maps
-
-1. Allow shapefiles to be easily loaded into map application
-   * Using GeoNode might be better for this requirement. Otherwise we can write a shp importer for django (based on prior code of ours
-
-1. PostgreSQL administration needs to be documente
-   * Github wiki
-
-1. Layer color
-1. Layer transparency
-   * SLD (Geonode) or QML (QGIS)
-
-1. Layer order
-* We would need to use a thicker client e.g. QGIS Web client or add some JS to OL3 / Leaflet to let user drag and drop layer order then generate a fresh request (but that will kille tilecachability)
-
-1. Capability to manage files
-* Again GeoNode might be better on this
-        * COMMENT:  need to clarify
-
-1. Group files into directories (helpful to toggle on- and off-views for multiple files)
-* Via QGIS projects
-
-1. Capability to support analysis
-* Custom QGIS filters / Query views and WPS are options
-
-1. Calculate distances from and between points
-* WPS + Javascript
-
-1. Capability to visualize distances (such as creating a circulate around to point to extend a certain distance, or creating a fixed line element of a specific length that can be moved and rotated like a 'measuring stick)
-* WPS + Javascript
-
-1. Facilitate custom queries such as "how far away from that airport is this house" or " show rings indicating distances at intervals of 10 meters from point, extending out 50 meters)
-* WPS + Javascript
-
----
-
-From the list of requirements you have I think we need to look at maybe a hybrid solution e.g. using GeoNode for user uploaded layers which will be sortable etc. and then using QGIS for the basemap which will be precached and not sortable etc. Of course that depends on how flexible we need to be with the base mapping layers.
-
-
----
-
-The QGIS 'map' as published via QGIS server is merely a collection of WMS layers. Layers, Groups or the whole project can be referenced by http GET or POST WMS GetMap requests. e.g. this fetches a single map tile:
-
-http://map1.tracks4africa.net/cgi-bin/mapserv?map=T4A_DHL&LAYERS=africa_as_one&TRANSPARENT=true&FORMAT=image%2Fpng&REPROJECT=true&ISBASELAYER=false&VISIBILITY=true&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&EXCEPTIONS=application%2Fvnd.ogc.se_inimage&SRS=EPSG%3A900913&BBOX=1836214.5133937,-4061164.1260133,3695163.0409562,-2960470.9189039&WIDTH=760&HEIGHT=450
-So if you can construct a valid WMS request you'll get an image. Anything fancier like overlaying or interaction - that's what Leaflet and OL are for.
 
