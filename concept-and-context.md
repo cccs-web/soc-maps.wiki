@@ -4,7 +4,7 @@
 
 #### Concept
 
-CCCS maintains a separate geospatial data repositories for publicly-available data that can be displayed on the [CCCS website](http://crossculturalconsult.com/) and distinct from data specific to each of our client projects (which typically include a mixture of of both public and proprietary data sources). CCCS' archive of publicly-available data is currently managed via ['GitHub'](https://github.com/cccs-web) <i class="fa fa-github"></i> at [/cccs-web/soc-maps/](https://github.com/cccs-web/soc-maps).
+CCCS maintains separate geospatial data repositories for publicly-available data that can be displayed on the [CCCS website](http://crossculturalconsult.com/) and distinct from data specific to each of our client projects (which typically include a mixture of of both public and proprietary data sources). CCCS' archive of publicly-available data is currently managed via ['GitHub'](https://github.com/cccs-web) <i class="fa fa-github"></i> at [/cccs-web/soc-maps/](https://github.com/cccs-web/soc-maps).
 
 Our first, most fundamental, challenge with regard to data management related to how to store and link GIS data (and databases) to best ensure that data are appropriately managed, version-controlled, stored and shared across projects. We wish to avoid excessive and un-tracked branching of information. Related to this challenge are decisions about data storage formats. Most GIS data we receive come in the form of shapefiles. To archive these data (and to preserve along with them the associated meta-data, including 'original' file names and name of the data source), CCCS is currently using [postgreSQL](http://www.postgresql.org/).  Our idea is that using databases to manage shapefiles will also facilitate better interoperability and referential integration with other data types. Among other database applications, postgreSQL is arguably best suited for management of spatial data. The merits of the added efforts of database utilization, however, are not a matter about which CCCS is sufficiently informed at this moment in time.
 
@@ -20,7 +20,7 @@ Following the advice of our consultants, CCCS adopted an alternative system for 
 
 CCCS and Kartoza Pty have settled on using the ['GeoGig'](http://geogig.org/) platform (formerly GeoGit) for distributed version-control of shapefile data&mdash;for the vector datasets. The GeoGig software allows users to import raw geospatial data (currently from Shapefiles, PostGIS or SpatiaLite).
 
-Kartoza has contributed some to investigating use of the GeoGig application, though CCCS has yet to receive a briefing about the particular details of this work.  Kartoza invoices to CCCS suggest that most of the work relates to embedding GeoGig into a Docker image; CCCS has requested Kartoza review of work charged for Docker-related development on the grounds that our request to stop all Docker-related development was issued prior to this work being conducted.
+Kartoza has investigated use of the GeoGig application, though CCCS has yet to receive a briefing about the particular details of this work.  Kartoza invoices to CCCS suggest that most of the work relates to embedding GeoGig into a Docker image; CCCS has requested Kartoza review of work charged for Docker-related development on the grounds that our request to stop all Docker-related development was issued prior to this work being conducted.
 
 
 
