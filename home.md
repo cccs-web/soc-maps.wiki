@@ -28,14 +28,28 @@ As CCCS makes greater use of geospatial analysis to support our work in the fiel
 
 CCCS' early development work utilized GitHub to version-control both the web mapping software application as well as the spatial data that we intended to referenced by that application: [/cccs-web/soc-maps/](https://github.com/cccs-web/soc-maps).  While this approach made it convenient for simultainiously sharing both spatial data and the applications' code base within one repository to our various developers and application users, both CCCS' IT expert, [Paul Whipp](http://www.paulwhippconsulting.com/), and our GIS consultants, [Kartoza Pty.](http://kartoza.com/), recommended against this 'combined' approach. The Git version-control system is non-optimal for management of spatial data primarily because repository size for such data tends to grow too large for Git to be effective [e.g., one tends to start encountering timeout errors when cloning and pulling larger repositories, and the system may not be able to manage any single file over 2 gigabytes in size (such as a a dump of a spatial database)].
 
-Following the advice of our consultants, CCCS adopted an alternative system for sharing spatial data using [btsync](https://www.btsync.com/en/).  While this approach has the advantage of allowing us to share larger-sized repositories of spatial data outside of Git, it has the disadvantage of creating parallel data sources (i.e., the shared BTSync repository on the client side and the sever-side 'production' repository.  Another disadvantage of the BTSync approach is that data are not version controlled.  We therefore view the BTSync data-management approach as a 'temporary' solution.
+Following the advice of our consultants, CCCS adopted an alternative system for sharing spatial data using [BTSync](https://www.btsync.com/en/).  While this approach has the advantage of allowing us to share larger-sized repositories of spatial data outside of Git, it has the disadvantage of creating parallel data sources (i.e., the shared BTSync repository on the client side and the sever-side 'production' repository.  Another disadvantage of the BTSync approach is that data are not version controlled.  We therefore view the BTSync data-management approach as a 'temporary' solution.
 
 
 **Data Storage**
 
-With regard to the creation and management of geospatial data in database format, Kartoza Pty has scripted database imports for CCCS' public repository as well as one of our client project repositories.  In its initially formulation, this import script loaded data into a postgreSQL data via a [Docker container](https://www.docker.com/) [a software application that CCCS has requested be eliminated from our software application stack]. CCCS has since dumped these databases from within Docker and imported them directly to our server's postgreSQL data&mdash;renaming them in the process to:
+With regard to the creation and management of geospatial data in database format, Kartoza Pt scripted database imports for CCCS' public repository (as well as one of our client project repositories).
+
+The script looks for data in the folder `/home/sync/cccs-maps/`, which refers to the [BTSync](https://www.btsync.com/en/) repositorty noted above.
+
+CCCS' public data is stored in the designated sub-directory: `/home/sync/cccs-maps/public` [15.0 GB].
+
+The shapefiles folder was located in `/home/sync/map-app/source_material/shapefiles/`
+
+In its initial formulation, this import script loaded shapefile data into a [postgreSQL](http://www.postgresql.org/) that was, in turn, embeded within a [Docker container](https://www.docker.com/) [^1]
+
+[**NOTE^1:** Docker is a software application that CCCS has requested be eliminated from our software application stack.]
+
+
+CCCS has since dumped these databases from within Docker and imported them directly to our server's postgreSQL data&mdash;renaming them in the process to:
 
    * [cccs_gis]()
+
    * [clientname_gis]()
 
 These copies of these database dumps are available via their respective repositories (linked above).
@@ -43,46 +57,11 @@ These copies of these database dumps are available via their respective reposito
 **PLEASE NOTE:** The docker-oriented shapefile data import script.
 
 
-
+In sum: All of the previous data are in the sync drive. Much more data are added.  I started moving the files to get them to correspond better to the script, but 
 
 
 ---
 
-The shapefiles folder was located in `/home/sync/map-app/source_material/shapefiles/`.  The script from GitHub was looking in `/home/sync/cccs-maps/`, so no matter what we needed to add in the absolute path in order for the loader to find the shapefiles.
-
-I started by creating a `cccs-maps` folder in the sync directory.  Within that folder, I changed the paths a bit for clarity. We therefore now have the following:
-
-For CCCS public websites:
-
-`/home/sync/cccs-maps/public/`
-
-For CCCS private websites:
-
-`/home/sync/cccs-maps/private/`
-
-
-Within the 'private' folder, we have our client projects:
-
-`/home/sync/cccs-maps/private/abadi/`
-`/home/sync/cccs-maps/private/wbn`
-`/home/sync/cccs-maps/private/worldbank_russia`
-
-I therefore moved all the shapefiles from `map-app` (which can be deleted) to reside either in `/home/sync/cccs-maps/public/` (if public) and `/home/sync/cccs-maps/private/abadi/` (if private).
-
-I am also adding in some of the 'missing' files that Admire has been looking for.  This includes the 'raster' files from the abadi dataset: `/home/sync/cccs-maps/private/abadi/mtb_raster`, as well as loading in some US government data to CCCS public: `/home/sync/cccs-maps/public/usgs_earthexplorer` 
-
-In sum: All of the previous data are in the sync drive. Much more data are added.  I started moving the files to get them to correspond better to the script, but in the process decided to establish clear 'public' and 'private' bins, so that later we can separate out these repositories entirely.
-
----
-
-I have deleted the git repositories as agreed.  I also disconnected and re-connected my /sync/ folder according to the new structure, thus:
-
-`/home/sync/cccs-maps/public` [15.0 GB]
-connected with key: A3Z2MYPIVV6D6WIXLRR7H5R7QAQLMY545
-
-I am no longer syncing with the original key that Tim provided.
-
-Please let me know when we're all connected.
 
 I remain a bit behind with my local testing of the docker application.  Please excuse me.  I have a major deliverable to our client on Monday, so it will be hard for me to dedicate much time and concentration before then.
 
