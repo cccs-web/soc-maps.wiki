@@ -1,5 +1,6 @@
-Welcome to the soc-maps wiki!
+Thanks for visiting `/soc-maps/`&mdash;an application for the mapping of social data.
 
+<<<<<<< HEAD
 ## Toward a Coherent System of Managing and Publishing Geospatial Information
 
 ### Managing Spatial Data Repositories
@@ -99,23 +100,14 @@ CCCS progress with regard to enabling GeoGig on our server for shared team acces
 
    1. We need to configure nginx appropriately to allow us to push and pull data to each GeoGig project (this is an issue for @PaulWhipp)
 
-   1. Once GeoGig is up on the server, we then need to import all our existing data (this is an issue for Kartoza, @timlinux).  While the GeoGig documentation suggests that it is possible to import postgreSQL data as well as shapefiles, it remains unclear to CCCS how such imports are to occur.  That is, what happens if we import both a postgreSQL data base as well as shapefiles?  Does GeoGig automatically re-structure the data and allow us to re-export these files as a single postgreSQL database, or does it keep each file entity separate? Would the GeoGig system act as the database, or is it used only to version control changes to a database?  Does GeoGig also allow us to manage regular data tables, such as socio-economic and cenus data? We'd like some coaching and tutorials on how data management should occur with GeoGig as our version-control system.
+   1. Once GeoGig is up on the server, we then need to import all our existing data (this is an issue for Kartoza, @timlinux).  In addition to shapefiles, [it is possible to import postgreSQL data into GeoGig](http://geogig.org/workshop/workshop.html).
+   * It remains unclear to CCCS what is occurring in [the GeoGig 'import' process](http://geogig.org/docs/data/import.html).  That is: What happens if we import both a postgreSQL database as well as shapefiles?  Are each of these "objects" a unique GeoGig entity, meaning that--as with our current Git-managed repositories--the shapefiles are managed *in situ* and would remain separate and distinct from any postgreSQL database entities? Or does GeoGig re-structure the data as part of its 'import' process (such as when importing data into postgresSQL] so that neither 'source'file object is relevant to GeoGig after the initial import? If the later is the case, are the challenges of importing multiple and different PostregreSQL databases into GeoGig the same as they would be for merging databases within PostregreSQL (e.g. conflicting schema names)?  Does GeoGig allow us to re-export its data as a single postgreSQL database, or does it keep each file entity separate?
 
-project- specific requests. 
-
-
-- how does the import / integration work with GeoGigg?
-- raster data.
+[*Tangentially related:* Is GeoGig linked to its own database back-end? To what extent does GeoGig system act as the database, and how does it version control changes to it's own database?]
 
 IMPORTANT: With respect to the data uploaded to postgreSQL, please remember to keep track of meta-data, including the project file name. [@PaulWhipp ideally, we'd also want some for of a script that would allow us to upload shapefile data into the [document management system](https://github.com/cccs-web/docmeta).]
 
-
-
-
-
-
-
-...issues hearken back to the previous conversions about choice of repositories, and extending the conversation above with regard to the use of btsync [2] for data-sharing.
+   1. We'll need to improve our documentation and team understanding about GeoGig database management. As the several questions raised above indicate, CCCS current understanding of how GeoGig manages data is limited. We would like to learn more about the extent to which it is possible (and recommended) to use GeoGig to manage and version-control other data (such as census data of socio-economic indicators). We should spend some time to identify and prioritize needed tutorials and coaching sessions of data management using GeoGig as our version-control system.
 
 *Next Steps for Integrating Git-annex*
 
@@ -452,4 +444,11 @@ This sound very good to us, thank you. Let's please name both repos according to
 
 
 
+=======
+This wiki is a place for discussing various aspects of the /soc-maps/ application module.
+
+The page ['concept and context'](concept-and-context) elaborates the overall idea behind this application and provides a contextual summary of our current development status.
+
+Other pages can be viewed from [this wiki's root directory](https://github.com/cccs-web/soc-maps/wiki). Specific notes on software installation are provided per application, currently for [GeoGig](GeoGig-installation) and [QGIS Server](QGIS-Server-installation); please also check out our [core web application infrastructure](https://github.com/cccs-web/) as you evaluate the module.
+>>>>>>> aa7aa580df536b101484b04ef60d2f2e65f0051b
 
