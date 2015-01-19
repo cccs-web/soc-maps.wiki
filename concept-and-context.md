@@ -1,5 +1,3 @@
-Welcome to the soc-maps wiki!
-
 ## Toward a Coherent System of Managing and Publishing Geospatial Information
 
 ### Managing Spatial Data Repositories
