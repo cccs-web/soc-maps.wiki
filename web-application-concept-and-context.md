@@ -90,7 +90,7 @@ It's hard for CCCS to evaluate the technical difficulties of either of the two a
 The follow section will present a third potential option that CCCS recently identified.  Beyond that, we offer further explication of our usage scenarios and usability preferences. CCCS is disposed to follow Tim's lead and guidance [@timlinux], but ask the team to further consider how CCCS would like to interact with the data and to offer your insights and recommendations concerning the way forward.
 
 ---
-Spatial IT and the Spatial Web
+
 
 **Option 3**
 
@@ -125,5 +125,20 @@ Once that sort of a "project master" map is in place, our team could also go abo
 [OpenGeo Suite](http://suite.opengeo.org/dashboard/) is especially intriguing because it is an OpenSource software stack that neatly packages together all the components that we need--though it also means abandoning a lot of our current efforts. Your considered evaluation of the software and recommendations for a way forward would be highly appreciated.
 
 
+## Related Discussions:
+
+
+### Integration of Team Development Efforts
+
+CCCS originally envisioned that the [/cccs-web/soc-maps/](https://github.com/cccs-web/soc-maps) repository would be used to assign tasks and raise issues related to development our our map application infrastructure/ The 'soc-maps' project would server as a Django module that could be ported into the [/cccs-web/core/](https://github.com/cccs-web/core) in much the same way as our other application modules (e.g. [/cccs-web/doc-meta/](https://github.com/cccs-web/docmeta)).
+
+Currently, however, Paul's development has been occurring under the ['staging'](https://github.com/cccs-web/core/commits/staging) branch of `/cccs-web/soc-maps/` and the application development occuring in [/cccs-web/soc-maps/](https://github.com/cccs-web/soc-maps) is not linked to our Django deployment framework. CCCS would for future development to be integrated and consolidated within under /soc-maps/ (unless an appropriate alternative is to work through staging; @pwhipp - please advise).
+
+A more in-depth discussion of team integration can be found [here]().
+
+
+### [Repository Management and Version Control](data-management-concept-and-context)
+
+A discussion on data repository management and version control can be found [here](data-management-concept-and-context)).  CCCS is awaiting an update from Admire about the work carried out to-date on GeoGig integration of shapefiles and our PostGIS database. CCCS would also like some clarification about the advantages of GeoGig (e.h. the "feature-level diffs" refernced by Tim).
 
 
