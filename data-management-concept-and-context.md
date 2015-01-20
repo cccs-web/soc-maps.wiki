@@ -28,7 +28,7 @@ Kartoza has contributed some to investigating use of the GeoGig application, tho
 
 With regard to the creation and management of geospatial data in a [postgreSQL](http://www.postgresql.org/) database format, the current standing is is as follows:
 
-Kartoza Pty. created [scripts to load both CCCS' public geospatial data repository](https://github.com/cccs-web/soc-maps/blob/master/public_loader.sh) and [that of our clients]((http://gitlab.crossculturalconsult.com/abadi/esms-maps/blob/master/loader.sh) into postgreSQL. As introduced above, these script reference data that is currently stored in BTSync repositories.  CCCS 'public' data resides on our local machines and on the server at `/home/sync/cccs-maps/public/` [15.0 GB].  Our client projects are organized by name within the umbrella directory `/home/sync/cccs-maps/private/`.
+Kartoza Pty. created [scripts to load both CCCS' public geospatial data repository](https://github.com/cccs-web/soc-maps/blob/master/public_loader.sh) and [that of our clients](http://gitlab.crossculturalconsult.com/abadi/esms-maps/blob/master/loader.sh) into postgreSQL. As introduced above, these script reference data that is currently stored in BTSync repositories.  CCCS 'public' data resides on our local machines and on the server at `/home/sync/cccs-maps/public/` [15.0 GB].  Our client projects are organized by name within the umbrella directory `/home/sync/cccs-maps/private/`.
 
 In their current formulation, the data import scripts load shapefiles into a [postgreSQL](http://www.postgresql.org/) that is embedded within a [Docker container](https://www.docker.com/) [^1] As indicated above, CCCS has asked to eliminate Docker from our system architecture and team work flow
 

@@ -1,13 +1,10 @@
 ## CCCS Web Map Publishing Application&mdash;A Discussion of Current Challenges and Possible Future Directions
 
-
 **!!!!CONCEPT!!!!** 
-
 
 A platform that allows you to easily create, upload, publish and embed your maps into your website.
 
 After that is in place we can switch our focus to providing some rich interactions for on the fly queries.
-
 
 
 ### Progress-To-Date
@@ -38,7 +35,7 @@ Upon a period of review of the Docker application bundle, CCCS has asked to disc
 4. CCCS also asked to stop Docker-related development due to concerns for the large size of each Docker app (or, app suite). Each of CCS Docker repositories is rather large in size.  [%%% NOTE SIZES %%%] While this is managable from the standpoint of sharing a development environment for web mappers (allowing them to see how the web mapping application presents data), it makes less sense other CCCS purposes, such as serving multiple maps for consumption on the site.  With only a few maps online, we'd quickly start incurring unnecessary costs for excessive utilization of storage space.
 
 
-In addition to the integrated software package, Kartoza has also been leading efforts to help get QGIS server (or any wms-based project) to show in our Django-based website. Toward this end, Kartoza [@timlinux and @ismailsunni] wrote a simple django application: [django-wms-client](https://github.com/kartoza/django-wms-client) to facilitate  publication of QGIS Server (or any [WMN](http://en.wikipedia.org/wiki/Web_Map_Service)-based project) as a django app that can be embeded into any other django project (e.g. [Mezzanine CMS](http://mezzanine.jupo.org/)).​ This wms-client is currently configured as a standalone project (mainly for testing). For django itegration,  Kartoza proposes publishing the app to pypi and then provide instructions for deploying and running it as a django app that can be embeded into any other django project (e.g. [Mezzanine CMS](http://mezzanine.jupo.org/)).
+In addition to the integrated software package, Kartoza has also been leading efforts to help get QGIS server (or any wms-based project) to show in our Django-based website. Toward this end, Kartoza [@timlinux and @ismailsunni] wrote a simple django application: [django-wms-client](https://github.com/kartoza/django-wms-client) to facilitate  publication of QGIS Server (or any [WMN](http://en.wikipedia.org/wiki/Web_Map_Service)-based project) within a Django project framework (e.g. [Mezzanine CMS](http://mezzanine.jupo.org/)).​ This wms-client is currently configured as a standalone project (mainly for testing). For django integration,  Kartoza proposes publishing the app to pypi and then provide instructions for deploying and running it as a Django app.
 
 [NOTE: Deployment within Django is achieved by adding django-wms-client to INSTALLED_APPS, doing a django sync / migration and then ​adding in your maps using the django admininistration panel. An overview of django-wms-client functionality is provided in the [README](https://github.com/kartoza/django-wms-client/blob/develop/README.md).]
 
@@ -47,14 +44,14 @@ In addition to the integrated software package, Kartoza has also been leading ef
 
 **Status Report: CCCS**
 
-CCCS wishes to continiue our work to develop a python-centric software stack and deployment framework. Bundling of software and services will occur using the Django web framework. Our maping software application should be deployable as a Django module.
+CCCS wishes to continue our work to develop a python-centric software stack and deployment framework. Bundling of software and services will occur using the Django web framework. Our mapping software application should be deployable as a Django module.
 
 @pwhipp has been working to ascertain out the Kartoza software stack and to and re-create it in the context of the Django web framework [see notes above concerning our challenges of the Docker set-up].  From my understanding, Paul's efforts include getting QGIS server to work under [nginx](http://nginx.org/) [a task related to the server's internal configuration](https://github.com/cccs-web/core/tree/master/deploy/production).
 
 From's his work, Paul's interpretation of the currently-available wms clients for consuming [QGIS Server](http://www.qgis.org/en/site/about/features.html?highlight=server#qgis-server) [namely 
 [QGIS-Web-Client](https://github.com/qgis/QGIS-Web-Client) and [django-wms-client](https://github.com/kartoza/django-wms-client)] is that each is intended to serve a single *`.qgs` file. [*A brief aside*: Paul submitted a pull request to django-wms-client that brings its requirements up to date so that it can be installed more easily. THis includes a bug fix to address [issue # 27](https://github.com/kartoza/django-wms-client/issues/27).]
 
-CCCS is still exploring how to present different maps for consumption to individual web pages (or map viewing frames).  We have been working on the assumption that it would be 'best' (or at least, 'possible') to serve multiple qgs projects without needing a separate server running for each one (i.e., per the methods descibed in Tim's 2012 blog entry, with the challenge for Django-integration being that the [QGIS Server](http://www.qgis.org/en/site/about/features.html?highlight=server#qgis-server) wont serve other *.qgs files even if we clone the wms-client for each.
+CCCS is still exploring how to present different maps for consumption to individual web pages (or map viewing frames).  We have been working on the assumption that it would be 'best' (or at least, 'possible') to serve multiple qgs projects without needing a separate server running for each one (i.e., per the methods described in Tim's 2012 blog entry, with the challenge for Django-integration being that the [QGIS Server](http://www.qgis.org/en/site/about/features.html?highlight=server#qgis-server) wont serve other *.qgs files even if we clone the wms-client for each.
 
 Tim has clarified that QGIS server presents a series of QGIS projects using the standard web services : [Web Mapping Service](http://en.wikipedia.org/wiki/Web_Map_Service) (WMS) and [Web Feature Service](http://en.wikipedia.org/wiki/Web_Feature_Service) (WFS). These services can be consumed by various clients including [OpenLayers](http://openlayers.org/) and [Leaflet](http://leafletjs.com/). The WFS specification allow one to ask for available layers to and selectively display all or a subset thereof.​ Tim also explained that each [QGIS-Web-Client](https://github.com/qgis/QGIS-Web-Client) can serve only a single QGIS project (i.e. a `*.qgs` file) due to how the web client is tied into the specific QGIS project it renders.
 
@@ -70,52 +67,63 @@ The following are CCCS' considerations of the two options Tim presented for futu
 
 **Option 1**
 
-To use QGIS Web Client as the platform for map delivery we would need to update the [QGIS-Web-Client](https://github.com/qgis/QGIS-Web-Client) to automatically generate and deploy WMS client configuration files. @timlinux recommends against this approach. The QGIS Web Client, Tim explains, is a 'heavy' app that essentially trying to replicate a read only experience of the original desktop QGIS project. Though it does have one nice feature in that it supports pdf 'print' generation on the server side which will be difficult to otherwise replicate.
+To use QGIS Web Client as the platform for map delivery we would need to update the [QGIS-Web-Client](https://github.com/qgis/QGIS-Web-Client) to automatically generate and deploy WMS client configuration files. @timlinux recommends against this approach. The QGIS Web Client, Tim explains, is a 'heavy' app that is essentially trying to replicate a read only experience of the original desktop QGIS project.
+
+The advantage of QGIS-Web-Client is that it supports some nice-to-have extended features, including 'print-to-PDF' capacity on server side which will be difficult to otherwise replicate.
+
 
 **Option 2**
 
-We further extend the wms-client to a) allow the inclusion of multiple WMS services into a single map and b) provide a legend widget where layers can be drag-dropped to reorder them and checkbox hidden / show.
+The second option is to further extend the django-wms-client to achieve the following:
 
-This is my preferred way as it is generic (e.g. not tied in to QGIS project files).
+1. allow the inclusion of multiple WMS services into a single map
+2. to provide a legend widget where layers can be drag-dropped to reorder them and a checkbox is provided to hide / show objects
+
+This Tim's preferred way as it is generic (e.g. not tied in to QGIS project files).
 
 ---
 
-CCCS has also identified a third potential option.  We would appreciate any insights you have into the application.
+DISCUSSION OF OPTIONS 1 & 2:
+
+It's hard for CCCS to evaluate the technical difficulties of either of the two approaches outlined above. @pwhipp : Paul made a comparison of these two options over the phone a couple of weeks ago. I cannot recall his specific assessment of each options. I recall some aspect of our discussion that explained how each application was built on top of a different code base: one that was open-source code base and another that was proprietary.  Without knowing more, it's hard to evaluate the merits of either approach.
+
+The follow section will present a third potential option that CCCS recently identified.  Beyond that, we offer further explication of our usage scenarios and usability preferences. CCCS is disposed to follow Tim's lead and guidance [@timlinux], but ask the team to further consider how CCCS would like to interact with the data and to offer your insights and recommendations concerning the way forward.
+
+---
+Spatial IT and the Spatial Web
+
+**Option 3**
+
+CCCS recently encountered a software application suite called [OpenGeo Suite](http://suite.opengeo.org/dashboard/), [ref 1](http://developers.boundlessgeo.com/), [ref 2](http://suite.opengeo.org/opengeo-docs/webapps/index.html). We would appreciate hearing any insights you have into the application. The platform seems to be well suited to meet CCCS' needs.
+
+The application seems to be designed to accommodate a centralized collection of data and to serve out multiple maps that make narrowed, independent presentations of those data to for specific purposes.
+
+The [Boundless](http://boundlessgeo.com/) team [actively argue against having over-large mapping application](https://www.youtube.com/watch?v=01yrhqCro7I), encouraging instead targeted map application creation and deployment. This fits with CCCS' current workflow [*discussion below*]. OpenGeo Suite is intended to facilitates such a development and deployment processes&mdash;with [GeoExplorer replacing QGIS Server and the related presentation technology](http://suite.opengeo.org/opengeo-docs/geoexplorer/) (either qgis-web-client or django-wms-client). Map applications are initially built using [Boundless](http://boundlessgeo.com/) templates, but these can be modified and extended.
+
+QGIS continues in much the same role, but supplies data to [GeoServer](http://suite.opengeo.org/opengeo-docs/geoserver/)&mdash;fulfilling the need for a GIPOT (Graphical Information Point of Truth). It appears that QGIS can be used to publish layers and styling to GeoServer, and also that GeoServer can be used as a source of styling data and styling for both QGIS Server (or GeoExplorer, the equivalent web UI for their deployment framework). As such, it appears that GeoServer may be the functional equivalent (and alternative) to [GeoGig](http://geogig.org/) [though Boundless also maintains GeoGig, so perhaps it's another part of the stack?]. It is unclear how [GeoServer](http://suite.opengeo.org/opengeo-docs/geoserver/) preserves and supplies presentation parameters and symbology from QGIS (icons, layer transparency, etc.). 
 
 
 ## CCCS' Considerations, Usage Scenarios, and Usability Priorities
 
-There is, however, a feature of QGIS that allows one to embed layers and groups from other projects and therefore to effectively bypass this issue by creating numerous small projects [each focused on a particular theme (e.g. infrastructure)] and then nesting these projects on an ad hoc basis.
+With regard to the "need" (or potential need) for printing multiple `*.qgis` files:
 
-With this approach you can 'pick and mix' different thematic elements into a master project and then publish that master project. There is an added benefit in that you have a canonical instance of each layer that propagates its changes into all projects where it is embedded.
+CCCS often needs to produce reports for client-sponsored research projects. We have been using `*.qgis` to print maps for these reports. Map printing need to conform to a general template[^1], which includes identification of the map creators, specification of map topic, attribution of data sources, scale, regional view indicators, and general legend. Presentation of web maps will differ from the printed template standards, but it's important to maintain and present appropriate provenience records for data sources.
 
+[NOTE^1: We are actively developing a CCCS template.]
 
+While it came up in discussion of presenting multiple `*.qgis` files. A point that Tim raised concerning the presentation of maps with QGIS server that confused me. Tim noted that QGIS has a feature allowing one to embed layers and groups from other projects.  This feature would allow us to create numerous small projects [each focused on a particular theme (e.g. infrastructure)], which would be nested into projects on an *ad hoc* basis. Tim write, "With this approach you can 'pick and mix' different thematic elements into a master project and then publish that master project. There is an added benefit in that you have a canonical instance of each layer that propagates its changes into all projects where it is embedded."
 
+In many respects, CCCS approaches our overall process of map creation from the opposite direction. CCCS currently compiles all data into a single "master" qgis file that we use to establish a 'template' color scheme, to assign styles and symbols, to define and populate meta data, etc. This `*.qgs` file is linked to the same underlying shapefile data as all other `*.qgs` files produced for a given client to illustrate specific points or to present targted data.  To produce customized, issue-oriented maps, we usually start by coping the 'master' file, and then stripping from it any excessive data layers.
 
+CCCS' first priority usage scenario for our online mapping tool is for it to allow our users to click on and off different data layers (and potentially to re-order these layers) and then to "print" their selection of visible layers (as well as any custom style adjustments that we allow, like layer transparency) to a PDF file referencing CCCS' custom-defined templates. We would like for these maps to print at a suitably high level of resolution to allow viewers to zoom in a bit (e.g. to more easily read data labels) without rapid deterioration of image quality. We would also like for these maps to contain appropriate legends / keys. [NOTE: Example template files can be accessed here.] In sum, the purpose of this "master template" [which includes all project layers] is to allow any CCCS user with access to the maps to to create a customized PDF map that is printed into a CCCS template.
 
-Once that is done, I'll be able to import existing QGIS projects and generate the required OL presentations of the maps.
+Once that sort of a "project master" map is in place, our team could also go about the business of creating and publishing specific maps to illustrate specific points, such as would be embedded within Django as a page-level illustration.  We can discuss specific needs and requirements later, and we can add capabilities like map querying, dynamic overlays, layer switchers, etc on an *ad hoc* basis&mdash;ideally we would do this in a generic and re-usable way.  CCCS envisions the end results may be something like these examples from the Word Resources Institute (WRI)[]:
 
-Once that is in place we would like to come back to you to define further requirements - we can add capabilities like map querying, dynamic overlays, layer switchers, whatever you need basically - ideally we would do this in a generic and re-usable way.
+* [forest-cover-analyzer](http://www.wri.org/applications/maps/forest-cover-analyzer/)
+* [suitability-mapper](http://www.wri.org/applications/maps/suitability-mapper/#v=suitability)
 
+[OpenGeo Suite](http://suite.opengeo.org/dashboard/) is especially intriguing because it is an OpenSource software stack that neatly packages together all the components that we need--though it also means abandoning a lot of our current efforts. Your considered evaluation of the software and recommendations for a way forward would be highly appreciated.
 
-## Related Discussions:
-
- 
-### Integration of Team Development Efforts
-
-CCCS originally envisioned that the `/cccs-web/soc-maps/` repository would be used for map application development, with work from the 'soc-maps' repository being ported into the `/cccs-web/core/` in much the same way as our other application modules.
-
-Paul's work is  currently occurring under the ['staging'](https://github.com/cccs-web/core/commits/staging) branch of `/cccs-web/soc-maps/`.
-
-I would appreciate if Paul could contribute some clarification for why we chose a different path.
-
-
-### Repository Management and Version Control
-
-A discussion on data repository management and version control can be found [here]().
-
-
- ing. This is where GeoGig comes in (which Admire is now working on as a follow on to his initial work doing data ingestion from shapefiles into PostGIS). So each time your datasets change we should be able to commit that change, much like a geospatial git repository - with feature level diffs.
 
 
 
