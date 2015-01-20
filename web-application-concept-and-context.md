@@ -1,12 +1,5 @@
 ## CCCS Web Map Publishing Application&mdash;A Discussion of Current Challenges and Possible Future Directions
 
-**!!!!CONCEPT!!!!** 
-
-A platform that allows you to easily create, upload, publish and embed your maps into your website.
-
-After that is in place we can switch our focus to providing some rich interactions for on the fly queries.
-
-
 ### Progress-To-Date
 
 **ALERT:** CCCS' work to develop an application to publish maps is occurring in two silos.  We wish to change this so that CCCS' development efforts [led by @pwhipp] is integrated directly with those of [Kartoza](github.com/kartoza). This issue is addressed briefly here, and in more detail under separate cover.
