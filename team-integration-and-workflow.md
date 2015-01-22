@@ -37,7 +37,7 @@ This git-centric constellation of data management utilities should afford us fin
 
 Data relevant to geospatial analysis may come in a variety of formats, including spatial data (like shapefiles and geo-referenced images) as well as statistical data like demographic measurements and socio-economic indicator data.
 
-Anyone who obtains new data should prioritize getting it loaded into a [VCS[(http://en.wikipedia.org/wiki/Revision_control)-enabled repository ASAP. 
+Anyone who obtains new data should prioritize getting it loaded into a [VCS](http://en.wikipedia.org/wiki/Revision_control)-enabled repository ASAP. 
 
 When adding new data, it is imperative to 'track' the following metadata:
 
