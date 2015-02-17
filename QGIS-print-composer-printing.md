@@ -142,5 +142,5 @@ Save the image in the format of your liking. Below is the exported PNG image.
 
 ## Licensing
 
-This tutorials is copyright 2013, © Ujaval Gandhi. Mr. Gandhi's websites reserve no rights for the use and re-use of his tutorial. CCCS assumes his materials follow the same licensing as QGIS, namely [Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA)](http://creativecommons.org/licenses/by-sa/3.0/). 
+This tutorials is copyright 2013, © [Ujaval Gandhi](https://plus.google.com/+UjavalGandhi). Mr. Gandhi's [website](http://www.qgistutorials.com/)[s](http://qgis.spatialthoughts.com/2012/06/making-maps-for-print-using-qgis.html) reserve no rights for the use and re-use of his tutorial. CCCS assumes his materials follow the same licensing as QGIS, namely [Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA)](http://creativecommons.org/licenses/by-sa/3.0/). 
 
