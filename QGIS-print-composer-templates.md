@@ -1,4 +1,4 @@
-**ACKNOWLEDGEMENT.**  This page is adapted from [QGIS 1.8 Documentation](http://docs.qgis.org/1.8/en/docs/index.html) article entitled. '[Print Composer](http://docs.qgis.org/1.8/en/docs/user_manual/print_composer/print_composer.html)'. Content is licensed under [Creative Commons Attribution-ShareAlike 3.0 licence (CC BY-SA)](http://creativecommons.org/licenses/by-sa/3.0/).
+**ACKNOWLEDGEMENT.**  Most of the content of this page derives from the official [QGIS 1.8 Documentation](http://docs.qgis.org/1.8/en/docs/index.html)&mdash;specifically from the a'[Print Composer](http://docs.qgis.org/1.8/en/docs/user_manual/print_composer/print_composer.html)'. QGIS 1.8 content is licensed under [Creative Commons Attribution-ShareAlike 3.0 licence (CC BY-SA)](http://creativecommons.org/licenses/by-sa/3.0/). CCCS adapted the content to suit our purposes. Please see the <a href="#references">full list of references at the end of this article.</a>  We are not affiliated with QGIS, nor with any of the sites linked herein.
 
 ---
 
@@ -173,17 +173,6 @@ Open a new Print Composer Template
 
 
 
-**References**
-
-* http://osgeo-org.1560.x6.nabble.com/default-print-template-td4980191.html
-
-**Footnotes**
-
-[See a [list of tools](http://docs.qgis.org/1.8/en/docs/user_manual/print_composer/print_composer.html)
-
-
-
-
 ### Project Templates
 
 
@@ -235,13 +224,13 @@ Handy!
 ---
 
 
-
+<a id="references"></a>
 ## References
 
 * http://docs.qgis.org/1.8/en/docs/user_manual/print_composer/print_composer.html
 * http://qgis.spatialthoughts.com/2012/06/making-maps-for-print-using-qgis.html
 * http://www.qgistutorials.com/en/docs/making_a_map.html
-
+* http://osgeo-org.1560.x6.nabble.com/default-print-template-td4980191.html
 
 
 
