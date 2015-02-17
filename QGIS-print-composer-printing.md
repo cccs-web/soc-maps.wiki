@@ -5,17 +5,17 @@ Tutorial Adapted from Ujaval Gandhi's *[QGIS Tutorials and Tips](http://www.qgis
 Download this tutorial from it's original source as a PDF in either [A4 format](http://www.qgistutorials.com/en/pdf/making_a_map_a4.pdf) of ['letter' format](http://www.qgistutorials.com/en/pdf/making_a_map_letter.pdf).
 
 
-## Printing a Map. 
+## Printing a Map 
 
 QGIS Print Composer allows you to take your GIS layers and package them to create maps. The tutorial shows how to create a map of Japan with standard map elements like north arrow, scale bar, legend and label.
 
-## Data
+### Data
 
 Data used in this tutorial comes from the Natural Earth dataset - specifically the Natural Earth Quick Start Kit, which provides styled global layers.  During the tutorial, we will load these layers directly into QGIS.
 
 [Download the Natural Earth Quickstart Kit.]
 
-Procedure
+### Procedure
 
 Download and extract the Natural Earth Quick Start Kit data. Open QGIS. Click on File ‣ Open Project.
 
@@ -35,9 +35,7 @@ In this tutorial, we will make a map of Japan. Click the Zoom In button and draw
 
 Before we make a map suitable for printing, we need to choose an appropriate projection. This dataset comes in Geographic Coordinate System (GCS) where the units are degrees. This is not appropriate for a map where you want the distances to be in kilometers or miles. We need to use a Projected Coordinate System that minimizes distortions for our region of interest and has units in meters. Universal Transverse Mercator (UTM) is a decent choice for a projected coordinate system. It is also global, so it’s a good default that you can rely on and choose a UTM zone that contains your area of interest to minimize distortions for your region. In our case, we will use UTM Zone 54N. Click the CRS Status button at the bottom-right of the QGIS window.
 
-Note
-
-For Japan, Japan Plane Rectangular CS is a projected coordinate reference system (CRS) that is designed for minimum distortions. It is divided in 18 zones and if you are working for a smaller region in Japan, using this CRS will be better.
+**Note**: For Japan, Japan Plane Rectangular CS is a projected coordinate reference system (CRS) that is designed for minimum distortions. It is divided in 18 zones and if you are working for a smaller region in Japan, using this CRS will be better.
 
 ![](http://www.qgistutorials.com/en/_images/514.png)
 
@@ -127,11 +125,6 @@ Now time to label our map. Click on Layout ‣ Add Label.
 
 Click on the map and draw a box where the label should be. In the Item Properties tab, expand the Label section and enter the text as shown below. We can enter the text as HTML as well. Check the box Render as Html so the composer will interpret the HTML tags.
 
-<div align=center>
-<h1>Map of Japan</h1>
-<p>Created using Natural Earth data in QGIS</p>
-</div>
-
 ![](http://www.qgistutorials.com/en/_images/272.png)
 
 Once you are satisfied with the map, you can export it as Image, PDF or SVG. For this tutorial, let’s export it as an image. Click Composer ‣ Export as Image.
@@ -139,6 +132,11 @@ Once you are satisfied with the map, you can export it as Image, PDF or SVG. For
 ![](http://www.qgistutorials.com/en/_images/282.png)
 
 Save the image in the format of your liking. Below is the exported PNG image.
+
+<div align=center>
+<h1>Map of Japan</h1>
+<p>Created using Natural Earth data in QGIS</p>
+</div>
 
 ![](http://www.qgistutorials.com/en/_images/292.png)
 
