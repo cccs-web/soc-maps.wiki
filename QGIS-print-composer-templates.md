@@ -4,16 +4,14 @@
 
 ## QGIS Templates
 
-[A lot goes into printing a map](). This page addresses ways to save time during map creation through the use of templates.
+[A lot goes into printing a map](QGIS-print-composer-printing.md). This page addresses ways to save time during map creation through the use of templates.
 
 
 ### Print Composer Template
 
-
 The [print composer](http://docs.qgis.org/1.8/en/docs/user_manual/print_composer/print_composer.html) provides growing layout and printing capabilities [Table 1]. It allows you to add elements such as the QGIS map canvas, legend, scalebar, images, basic shapes, arrows and text labels. You can size, group, align and position each element and adjust the properties to create your layout.
 
 Opening the print composer provides you with a blank canvas to which you can add the current QGIS map canvas, legend, scalebar, images, basic shapes, arrows and text.
-
 
 [Note: QGIS is now able to show labels from the new labeling plugin also in the map composer, but it is not yet scaled correctly. So it might be necessary to switch back to the standard labeling in some cases.]
 
@@ -216,13 +214,6 @@ You can also set the current project as the default template:
 
 Handy!
 
-** References**
-
-* http://gis.stackexchange.com/questions/73588/how-to-save-a-qgis-2-0-project-template
-
-
----
-
 
 <a id="references"></a>
 ## References
@@ -231,6 +222,6 @@ Handy!
 * http://qgis.spatialthoughts.com/2012/06/making-maps-for-print-using-qgis.html
 * http://www.qgistutorials.com/en/docs/making_a_map.html
 * http://osgeo-org.1560.x6.nabble.com/default-print-template-td4980191.html
-
+* http://gis.stackexchange.com/questions/73588/how-to-save-a-qgis-2-0-project-template
 
 
