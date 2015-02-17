@@ -1,0 +1,265 @@
+
+
+
+## QGIS Templates
+
+
+[A lot goes into printing a map](). This page addresses ways to save time during map creation through the use of templates.
+
+
+### Print Composer Template
+
+
+[Print Composer](http://docs.qgis.org/1.8/en/docs/user_manual/print_composer/print_composer.html)
+
+The [print composer](http://docs.qgis.org/1.8/en/docs/user_manual/print_composer/print_composer.html) provides [growing layout and printing capabilities][FN 1]. It allows you to add elements such as the QGIS map canvas, legend, scalebar, images, basic shapes, arrows and text labels. You can size, group, align and position each element and adjust the properties to create your layout.
+
+Opening the print composer provides you with a blank canvas to which you can add the current QGIS map canvas, legend, scalebar, images, basic shapes, arrows and text.
+
+The print composer provides growing layout and printing capabilities. It allows you to add elements such as the QGIS map canvas, legend, scalebar, images, basic shapes, arrows and text labels. You can size, group, align and position each element and adjust the properties to create your layout. All Print Composer tools are available in menus and as icons in a toolbar. The toolbar can be switched off and on using the right mouse button holding the mouse over the toolbar.
+
+
+The layout can be printed or exported to image formats, Postscript, PDF or to SVG (export to SVG is not working properly with some recent Qt4 versions. You should try and check individual on your system).
+
+ You can save the layout as template and load it again in another session.
+
+QGIS includes an option to save a Print Composer layout as a template that can be opened by any QGIS project.
+
+e.g.
+
+** QGIS_MapComposer_Template_simple.qpt
+
+
+
+** basic-template_A3-landscape-1200-col1.qpt
+
+
+
+Before you start to work with the print composer,
+[UNLESS YOU ARE WORKING ON TEMPLATE FORMATTING AND DON'T NEED TO SEE ANYTHING]
+
+you need to load some raster and vector layers in the QGIS map canvas and to adapt their properties / symbolized to suite your needes.
+
+
+In the printcomposer you can save a template.
+File>Save as template.
+And to use the template
+File>Load template.
+
+
+After everything is rendered to your liking you click 
+
+
+File ‣
+Action
+New Composer
+New Print Composer
+
+choose
+
+New Print Composer.
+
+Open a new Print Composer Template
+
+
+
+**References**
+
+* http://osgeo-org.1560.x6.nabble.com/default-print-template-td4980191.html
+
+**Footnotes**
+
+[See a [list of tools](http://docs.qgis.org/1.8/en/docs/user_manual/print_composer/print_composer.html)
+
+
+
+
+### Project Templates
+
+
+Thanks to Etienne Tourigny QGIS can load projects as a template.
+
+This one could be quite handy for people that make a lot of maps with the same base data. 
+
+This means you can create a project with all your base layers, styles, labels, etc, configured and then load it by default, or from the file menu, and you will have everything setup.
+
+
+
+All you have to do is save the a normal .qgs project file in
+
+~/.qgis/project_templates folder and the project will be shown in the file menu.
+
+
+Existing .qgs templates through the Project -> New from Template menu entry.
+
+
+To save a project as a template:
+
+The default folder is inside your profile folder (.qgis2).
+
+To use existing qgis project files as templates (extension .qgs) just copy them inside the specified project templates folder.  Then restart QGIS. 
+
+
+To open a project template:
+
+ - menu > "New from Template" 
+
+
+ - QGIS 2.0 there is a category in the General tab where you can specify your template folder on your hardrive
+
+![](http://i.stack.imgur.com/Pgshk.png)
+
+
+
+Alt Text
+
+You can also set the current project as the default template:
+
+Handy!
+
+** References**
+
+* http://gis.stackexchange.com/questions/73588/how-to-save-a-qgis-2-0-project-template
+
+
+---
+
+
+
+**Additional References**
+
+* http://qgis.spatialthoughts.com/2012/06/making-maps-for-print-using-qgis.html
+* http://www.qgistutorials.com/en/docs/making_a_map.html
+
+QGIS Tutorials and Tips
+
+
+----
+
+
+----
+
+[Print Composer](http://docs.qgis.org/1.8/en/docs/user_manual/print_composer/print_composer.html)
+
+The print composer provides growing layout and printing capabilities. It allows you to add elements such as the QGIS map canvas, legend, scalebar, images, basic shapes, arrows and text labels. You can size, group, align and position each element and adjust the properties to create your layout.
+
+
+The layout can be printed or exported to image formats, Postscript, PDF or to SVG (export to SVG is not working properly with some recent Qt4 versions. You should try and check individual on your system).
+
+ You can save the layout as template and load it again in another session.
+
+<table border="1" class="docutils" id="table-composer-1">
+<span id="index-3"></span><colgroup>
+<col width="19%" />
+<col width="29%" />
+<col width="21%" />
+<col width="31%" />
+</colgroup>
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Icon</th>
+<th class="head">Purpose</th>
+<th class="head">Icon</th>
+<th class="head">Purpose</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+</tr>
+<tr class="row-odd"><td><a class="reference internal" href="../../../_images/mActionFolder.png"><img alt="mActionFolder" src="../../../_images/mActionFolder.png" style="width: 1.5em;" /></a></td>
+<td>Load from template</td>
+<td><a class="reference internal" href="../../../_images/mActionFileSaveAs.png"><img alt="mActionFileSaveAs" src="../../../_images/mActionFileSaveAs.png" style="width: 1.5em;" /></a></td>
+<td>Save as template</td>
+</tr>
+<tr class="row-even"><td><a class="reference internal" href="../../../_images/mActionSaveMapAsImage.png"><img alt="mActionSaveMapAsImage" src="../../../_images/mActionSaveMapAsImage.png" style="width: 1.5em;" /></a></td>
+<td>Export to an image format</td>
+<td><a class="reference internal" href="../../../_images/mActionSaveAsPDF.png"><img alt="mActionSaveAsPDF" src="../../../_images/mActionSaveAsPDF.png" style="width: 1.5em;" /></a></td>
+<td>Export as PDF</td>
+</tr>
+<tr class="row-odd"><td><a class="reference internal" href="../../../_images/mActionSaveAsSVG.png"><img alt="mActionSaveAsSVG" src="../../../_images/mActionSaveAsSVG.png" style="width: 1.5em;" /></a></td>
+<td>Export print composition to SVG</td>
+<td><a class="reference internal" href="../../../_images/mActionFilePrint.png"><img alt="mActionFilePrint" src="../../../_images/mActionFilePrint.png" style="width: 1.5em;" /></a></td>
+<td>Print or export as Postscript</td>
+</tr>
+<tr class="row-even"><td><a class="reference internal" href="../../../_images/mActionZoomFullExtent.png"><img alt="mActionZoomFullExtent" src="../../../_images/mActionZoomFullExtent.png" style="width: 1.5em;" /></a></td>
+<td>Zoom to full extent</td>
+<td><a class="reference internal" href="../../../_images/mActionZoomIn.png"><img alt="mActionZoomIn" src="../../../_images/mActionZoomIn.png" style="width: 1.5em;" /></a></td>
+<td>Zoom in</td>
+</tr>
+<tr class="row-odd"><td><a class="reference internal" href="../../../_images/mActionZoomOut.png"><img alt="mActionZoomOut" src="../../../_images/mActionZoomOut.png" style="width: 1.5em;" /></a></td>
+<td>Zoom out</td>
+<td><a class="reference internal" href="../../../_images/mActionDraw.png"><img alt="mActionDraw" src="../../../_images/mActionDraw.png" style="width: 1.5em;" /></a></td>
+<td>Refresh view</td>
+</tr>
+<tr class="row-even"><td><a class="reference internal" href="../../../_images/mActionUndo.png"><img alt="mActionUndo" src="../../../_images/mActionUndo.png" style="width: 1.5em;" /></a></td>
+<td>Revert last change</td>
+<td><a class="reference internal" href="../../../_images/mActionRedo.png"><img alt="mActionRedo" src="../../../_images/mActionRedo.png" style="width: 1.5em;" /></a></td>
+<td>Restore last change</td>
+</tr>
+<tr class="row-odd"><td><a class="reference internal" href="../../../_images/mActionAddMap.png"><img alt="mActionAddMap" src="../../../_images/mActionAddMap.png" style="width: 1.5em;" /></a></td>
+<td>Add new map from QGIS map canvas</td>
+<td><a class="reference internal" href="../../../_images/mActionAddImage.png"><img alt="mActionAddImage" src="../../../_images/mActionAddImage.png" style="width: 1.5em;" /></a></td>
+<td>Add image to print composition</td>
+</tr>
+<tr class="row-even"><td><a class="reference internal" href="../../../_images/mActionLabel.png"><img alt="mActionLabel" src="../../../_images/mActionLabel.png" style="width: 1.5em;" /></a></td>
+<td>Add label to print composition</td>
+<td><a class="reference internal" href="../../../_images/mActionAddLegend.png"><img alt="mActionAddLegend" src="../../../_images/mActionAddLegend.png" style="width: 1.5em;" /></a></td>
+<td>Add new legend to print composition</td>
+</tr>
+<tr class="row-odd"><td><a class="reference internal" href="../../../_images/mActionScaleBar.png"><img alt="mActionScaleBar" src="../../../_images/mActionScaleBar.png" style="width: 1.5em;" /></a></td>
+<td>Add new scalebar to print composition</td>
+<td><a class="reference internal" href="../../../_images/mActionAddBasicShape.png"><img alt="mActionAddBasicShape" src="../../../_images/mActionAddBasicShape.png" style="width: 1.5em;" /></a></td>
+<td>Add basic shape to print composition</td>
+</tr>
+<tr class="row-even"><td><a class="reference internal" href="../../../_images/mActionAddArrow.png"><img alt="mActionAddArrow" src="../../../_images/mActionAddArrow.png" style="width: 1.5em;" /></a></td>
+<td>Add arrow to print composition</td>
+<td><a class="reference internal" href="../../../_images/mActionOpenTable.png"><img alt="mActionOpenTable" src="../../../_images/mActionOpenTable.png" style="width: 1.5em;" /></a></td>
+<td>Add attribute table to print composition</td>
+</tr>
+<tr class="row-odd"><td><a class="reference internal" href="../../../_images/mActionSelectPan.png"><img alt="mActionSelectPan" src="../../../_images/mActionSelectPan.png" style="width: 1.5em;" /></a></td>
+<td>Select/Move item in print composition</td>
+<td><a class="reference internal" href="../../../_images/mActionMoveItemContent.png"><img alt="mActionMoveItemContent" src="../../../_images/mActionMoveItemContent.png" style="width: 1.5em;" /></a></td>
+<td>Move content within an item</td>
+</tr>
+<tr class="row-even"><td><a class="reference internal" href="../../../_images/mActionGroupItems.png"><img alt="mActionGroupItems" src="../../../_images/mActionGroupItems.png" style="width: 1.5em;" /></a></td>
+<td>Group items of print composition</td>
+<td><a class="reference internal" href="../../../_images/mActionUngroupItems.png"><img alt="mActionUnGroupItems" src="../../../_images/mActionUngroupItems.png" style="width: 1.5em;" /></a></td>
+<td>Ungroup items of print composition</td>
+</tr>
+<tr class="row-odd"><td><a class="reference internal" href="../../../_images/mActionRaiseItems.png"><img alt="mActionRaiseItems" src="../../../_images/mActionRaiseItems.png" style="width: 1.5em;" /></a></td>
+<td>Raise selected items</td>
+<td><a class="reference internal" href="../../../_images/mActionLowerItems.png"><img alt="mActionLowerItems" src="../../../_images/mActionLowerItems.png" style="width: 1.5em;" /></a></td>
+<td>Lower selected items</td>
+</tr>
+<tr class="row-even"><td><a class="reference internal" href="../../../_images/mActionMoveItemsToTop.png"><img alt="mActionMoveItemsToTop" src="../../../_images/mActionMoveItemsToTop.png" style="width: 1.5em;" /></a></td>
+<td>Move selected items to top</td>
+<td><a class="reference internal" href="../../../_images/mActionMoveItemsToBottom.png"><img alt="mActionMoveItemsToBottom" src="../../../_images/mActionMoveItemsToBottom.png" style="width: 1.5em;" /></a></td>
+<td>Move selected items to bottom</td>
+</tr>
+<tr class="row-odd"><td><a class="reference internal" href="../../../_images/mActionAlignLeft.png"><img alt="mActionAlignLeft" src="../../../_images/mActionAlignLeft.png" style="width: 1.5em;" /></a></td>
+<td>Align selected items left</td>
+<td><a class="reference internal" href="../../../_images/mActionAlignRight.png"><img alt="mActionAlignRight" src="../../../_images/mActionAlignRight.png" style="width: 1.5em;" /></a></td>
+<td>Align selected items right</td>
+</tr>
+<tr class="row-even"><td><a class="reference internal" href="../../../_images/mActionAlignHCenter.png"><img alt="mActionAlignHCenter" src="../../../_images/mActionAlignHCenter.png" style="width: 1.5em;" /></a></td>
+<td>Align selected items center</td>
+<td><a class="reference internal" href="../../../_images/mActionAlignVCenter.png"><img alt="mActionAlignVCenter" src="../../../_images/mActionAlignVCenter.png" style="width: 1.5em;" /></a></td>
+<td>Align selected items center vertical</td>
+</tr>
+<tr class="row-odd"><td><a class="reference internal" href="../../../_images/mActionAlignTop.png"><img alt="mActionAlignTop" src="../../../_images/mActionAlignTop.png" style="width: 1.5em;" /></a></td>
+<td>Align selected items top</td>
+<td><a class="reference internal" href="../../../_images/mActionAlignBottom.png"><img alt="mActionAlignBottom" src="../../../_images/mActionAlignBottom.png" style="width: 1.5em;" /></a></td>
+<td>Align selected items bottom</td>
+</tr>
+</tbody>
+
+
+
+Note
+
+QGIS is now able to show labels from the new labeling plugin also in the map composer, but it is not yet scaled correctly. So it might be necessary to switch back to the standard labeling in some cases.
+
+
+
