@@ -1,4 +1,4 @@
-## Using Print Composer
+## Using QGIS Print Composer
 
 ---
 
