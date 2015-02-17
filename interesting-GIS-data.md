@@ -5,11 +5,15 @@
     * [HUMAN DIMENSIONS](http://gcmd.gsfc.nasa.gov/KeywordSearch/Keywords.do?Portal=GCMD&KeywordPath=Parameters|HUMAN+DIMENSIONS&MetadataType=0&Columns=0&lbnode=mdlb4#maincontent)
 
 
-<<<<<<< HEAD
+
 * [
 thematicmapping.org
 ](http://thematicmapping.org/downloads/world_borders.php)
+
+
 =======
+
+
 ----
 
 Data currently being used in the CCCS 'master' project file:
@@ -45,4 +49,3 @@ US Census Bureau
 > The cartographic boundary files are simplified representations of selected geographic areas from the Census Bureau’s MAF/TIGER geographic database. These boundary files are specifically designed for small scale thematic mapping.
 
 https://www.census.gov/geo/maps-data/data/cbf/cbf_counties.html
->>>>>>> cadcf0ee48a4b61ccabbd250bcf935b2e95b6dcd
