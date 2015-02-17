@@ -1,10 +1,8 @@
+**ACKNOWLEDGEMENT.**  This page is adapted from [QGIS 1.8 Documentation](http://docs.qgis.org/1.8/en/docs/index.html) article entitled. '[Print Composer](http://docs.qgis.org/1.8/en/docs/user_manual/print_composer/print_composer.html)'. Content is licensed under [Creative Commons Attribution-ShareAlike 3.0 licence (CC BY-SA)](http://creativecommons.org/licenses/by-sa/3.0/).
+
+---
+
 ## Using QGIS Print Composer
-
----
-
-ACKNOWLEDGEMENT.  This page is adapted from [QGIS 1.8 Documentation](http://docs.qgis.org/1.8/en/docs/index.html) article entitled. '[Print Composer](http://docs.qgis.org/1.8/en/docs/user_manual/print_composer/print_composer.html)'. Content is licensed under [Creative Commons Attribution-ShareAlike 3.0 licence (CC BY-SA)](http://creativecommons.org/licenses/by-sa/3.0/).
-
----
 
 Figure_composer_1 shows the initial view of the print composer with an activated checkbox Snap to grid mode but before any elements are added.
 

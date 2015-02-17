@@ -1,6 +1,4 @@
 
-
-
 ## QGIS Templates
 
 
@@ -14,6 +12,7 @@ The [print composer](http://docs.qgis.org/1.8/en/docs/user_manual/print_composer
 
 All Print Composer tools are available in menus and as icons in a toolbar. The toolbar can be switched off and on using the right mouse button holding the mouse over the toolbar.
 
+<div>
 <table border="1" class="docutils" id="table-composer-1">
 <span id="index-3"></span><colgroup>
 <col width="19%" />
@@ -120,7 +119,7 @@ All Print Composer tools are available in menus and as icons in a toolbar. The t
 <td>Align selected items bottom</td>
 </tr>
 </tbody>
-
+</div>
 
 
 
