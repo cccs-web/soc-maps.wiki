@@ -142,5 +142,5 @@ Save the image in the format of your liking. Below is the exported PNG image.
 
 ## Licensing
 
-This tutorials is copyright 2013, © Ujaval Gandhi. Mr. Gandhi makes no mention of reserving rights. CCCS assumes his materials follow the same licening as QGIS.
+This tutorials is copyright 2013, © Ujaval Gandhi. Mr. Gandhi's websites reserve no rights for the use and re-use of his tutorial. CCCS assumes his materials follow the same licensing as QGIS, namely [Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA)](http://creativecommons.org/licenses/by-sa/3.0/). 
 
