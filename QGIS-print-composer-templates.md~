@@ -1,6 +1,8 @@
+**ACKNOWLEDGEMENT.**  This page is adapted from [QGIS 1.8 Documentation](http://docs.qgis.org/1.8/en/docs/index.html) article entitled. '[Print Composer](http://docs.qgis.org/1.8/en/docs/user_manual/print_composer/print_composer.html)'. Content is licensed under [Creative Commons Attribution-ShareAlike 3.0 licence (CC BY-SA)](http://creativecommons.org/licenses/by-sa/3.0/).
+
+---
 
 ## QGIS Templates
-
 
 [A lot goes into printing a map](). This page addresses ways to save time during map creation through the use of templates.
 
@@ -9,6 +11,11 @@
 
 
 The [print composer](http://docs.qgis.org/1.8/en/docs/user_manual/print_composer/print_composer.html) provides growing layout and printing capabilities [Table 1]. It allows you to add elements such as the QGIS map canvas, legend, scalebar, images, basic shapes, arrows and text labels. You can size, group, align and position each element and adjust the properties to create your layout.
+
+Opening the print composer provides you with a blank canvas to which you can add the current QGIS map canvas, legend, scalebar, images, basic shapes, arrows and text.
+
+
+[Note: QGIS is now able to show labels from the new labeling plugin also in the map composer, but it is not yet scaled correctly. So it might be necessary to switch back to the standard labeling in some cases.]
 
 All Print Composer tools are available in menus and as icons in a toolbar. The toolbar can be switched off and on using the right mouse button holding the mouse over the toolbar.
 
@@ -123,12 +130,9 @@ All Print Composer tools are available in menus and as icons in a toolbar. The t
 
 
 
-Opening the print composer provides you with a blank canvas to which you can add the current QGIS map canvas, legend, scalebar, images, basic shapes, arrows and text.
-
-
 The layout can be printed or exported to image formats, Postscript, PDF or to SVG (export to SVG is not working properly with some recent Qt4 versions. You should try and check individual on your system).
 
- You can save the layout as template and load it again in another session.
+You can save the layout as template and load it again in another session.
 
 QGIS includes an option to save a Print Composer layout as a template that can be opened by any QGIS project.
 
@@ -233,35 +237,12 @@ Handy!
 
 
 
-**Additional References**
+## References
 
+* http://docs.qgis.org/1.8/en/docs/user_manual/print_composer/print_composer.html
 * http://qgis.spatialthoughts.com/2012/06/making-maps-for-print-using-qgis.html
 * http://www.qgistutorials.com/en/docs/making_a_map.html
 
-QGIS Tutorials and Tips
-
-
-----
-
-
-----
-
-[Print Composer](http://docs.qgis.org/1.8/en/docs/user_manual/print_composer/print_composer.html)
-
-The print composer provides growing layout and printing capabilities. It allows you to add elements such as the QGIS map canvas, legend, scalebar, images, basic shapes, arrows and text labels. You can size, group, align and position each element and adjust the properties to create your layout.
-
-
-The layout can be printed or exported to image formats, Postscript, PDF or to SVG (export to SVG is not working properly with some recent Qt4 versions. You should try and check individual on your system).
-
- You can save the layout as template and load it again in another session.
-
-
-
-
-
-Note
-
-QGIS is now able to show labels from the new labeling plugin also in the map composer, but it is not yet scaled correctly. So it might be necessary to switch back to the standard labeling in some cases.
 
 
 

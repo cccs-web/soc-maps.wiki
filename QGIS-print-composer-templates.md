@@ -126,9 +126,8 @@ All Print Composer tools are available in menus and as icons in a toolbar. The t
 <td>Align selected items bottom</td>
 </tr>
 </tbody>
+</table>
 </div>
-
-
 
 The layout can be printed or exported to image formats, Postscript, PDF or to SVG (export to SVG is not working properly with some recent Qt4 versions. You should try and check individual on your system).
 
