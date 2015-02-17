@@ -1,13 +1,13 @@
-## Printing a Map. 
-
-QGIS Print Composer allows you to take your GIS layers and package them to create maps. The tutorial shows how to create a map of Japan with standard map elements like north arrow, scale bar, legend and label.
-
 **ACKNOWLEDGEMENT**
 
 Tutorial Adapted from Ujaval Gandhi's *[QGIS Tutorials and Tips](http://www.qgistutorials.com/en/docs/making_a_map.html)*  Orignally published at [Quantum GIS (QGIS) Tutorials](http://qgis.spatialthoughts.com/2012/06/making-maps-for-print-using-qgis.html).
 
 Download this tutorial from it's original source as a PDF in either [A4 format](http://www.qgistutorials.com/en/pdf/making_a_map_a4.pdf) of ['letter' format](http://www.qgistutorials.com/en/pdf/making_a_map_letter.pdf).
 
+
+## Printing a Map. 
+
+QGIS Print Composer allows you to take your GIS layers and package them to create maps. The tutorial shows how to create a map of Japan with standard map elements like north arrow, scale bar, legend and label.
 
 ## Data
 
