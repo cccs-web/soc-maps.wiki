@@ -4,7 +4,12 @@ Tutorial Adapted from Ujaval Gandhi's *[QGIS Tutorials and Tips](http://www.qgis
 
 Download this tutorial from it's original source as a PDF in either [A4 format](http://www.qgistutorials.com/en/pdf/making_a_map_a4.pdf) of ['letter' format](http://www.qgistutorials.com/en/pdf/making_a_map_letter.pdf).
 
-[TOC]
+----
+
+**Here's another great resource!**  Check out Tim Sutton's *[The Free Quantum GIS Training Manual]()* :["1. Lesson: Using Map Composer"](http://manual.linfiniti.com/en/map_composer/map_composer.html)
+
+
+---
 
 ## Printing a Map 
 
