@@ -65,3 +65,11 @@ I would also discourage you from adding to the attribute table wherever possible
 
 * [Reading AfriPop data](http://geospaced.blogspot.com/search?updated-min=2011-01-01T00:00:00Z&updated-max=2012-01-01T00:00:00Z&max-results=8)
  - this appears to relate to the method Scott Cawrse described for calculating population from raster data.
+
+
+
+
+
+### Raster Mosaicing and Clipping
+
+Anotehr one of Ujaval Gandhi's wonderful tutorials: ["Raster Mosaicing and Clipping"](http://www.qgistutorials.com/en/docs/raster_mosaicing_and_clipping.htm)
