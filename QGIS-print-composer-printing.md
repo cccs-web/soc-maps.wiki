@@ -4,6 +4,7 @@ Tutorial Adapted from Ujaval Gandhi's *[QGIS Tutorials and Tips](http://www.qgis
 
 Download this tutorial from it's original source as a PDF in either [A4 format](http://www.qgistutorials.com/en/pdf/making_a_map_a4.pdf) of ['letter' format](http://www.qgistutorials.com/en/pdf/making_a_map_letter.pdf).
 
+[TOC]
 
 ## Printing a Map 
 
