@@ -25,77 +25,77 @@ Data used in this tutorial comes from the Natural Earth dataset - specifically t
 
 Download and extract the Natural Earth Quick Start Kit data. Open QGIS. Click on File ‣ Open Project.
 
-![](http://www.qgistutorials.com/en/_images/150.png)
+![](http://www.qgistutorials.com/en/_images/190.png)
 
 Browse to the directory when you had extracted the natural earth data. You should see a file named Natural_Earth_quick_start_for_QGIS.qgs. This is the project file that contains styled layers in QGIS Document format. Click Open.
 
-![](http://www.qgistutorials.com/en/_images/219.png)
+![](http://www.qgistutorials.com/en/_images/234.png)
 
 You would see a lot of layers in the table of content and a styled world map in the QGIS canvas. If you see errors displayed at the top of the canvas, click on the cross to close it.
 
-![](http://www.qgistutorials.com/en/_images/317.png)
+![](http://www.qgistutorials.com/en/_images/323.png)
 
 In this tutorial, we will make a map of Japan. Click the Zoom In button and draw a rectangle around Japan to zoom to the area.
 
-![](http://www.qgistutorials.com/en/_images/414.png)
+![](http://www.qgistutorials.com/en/_images/417.png)
 
 Before we make a map suitable for printing, we need to choose an appropriate projection. This dataset comes in Geographic Coordinate System (GCS) where the units are degrees. This is not appropriate for a map where you want the distances to be in kilometers or miles. We need to use a Projected Coordinate System that minimizes distortions for our region of interest and has units in meters. Universal Transverse Mercator (UTM) is a decent choice for a projected coordinate system. It is also global, so it’s a good default that you can rely on and choose a UTM zone that contains your area of interest to minimize distortions for your region. In our case, we will use UTM Zone 54N. Click the CRS Status button at the bottom-right of the QGIS window.
 
 **Note**: For Japan, Japan Plane Rectangular CS is a projected coordinate reference system (CRS) that is designed for minimum distortions. It is divided in 18 zones and if you are working for a smaller region in Japan, using this CRS will be better.
 
-![](http://www.qgistutorials.com/en/_images/514.png)
+![](http://www.qgistutorials.com/en/_images/517.png)
 
 Check the Enable on-the-fly CRS Transformation box. Type Tokyo utm zone54n in the Filter search box. Once you see the results, select Tokyo / UTM Zone 54N - EPSG:3095. Click Apply.
 
-![](http://www.qgistutorials.com/en/_images/613.png)
+![](http://www.qgistutorials.com/en/_images/616.png)
 
 Zoom and Pan to keep Japan at the center of your map canvas. At this point, you can check the box next to 10m_admin_0_map_units layer to turn off the labels from that layer.
 
-![](http://www.qgistutorials.com/en/_images/712.png)
+![](http://www.qgistutorials.com/en/_images/715.png)
 
 Once you are centered around the area of interest, click on the New Print Composer button. It is also accessible by Project ‣ New Print Composer.
 
-![](http://www.qgistutorials.com/en/_images/812.png)
+![](http://www.qgistutorials.com/en/_images/815.png)
 
 You will be prompted to enter a title for the composer. Enter ‘Japan map’ and click Ok.
 
-![](http://www.qgistutorials.com/en/_images/911.png)
+![](http://www.qgistutorials.com/en/_images/1014.png)
 
 In the Print Composer window, click on Zoom full to display the full extent of the Layout.
 
-![](http://www.qgistutorials.com/en/_images/1011.png)
+![](http://www.qgistutorials.com/en/_images/1118.png)
 
 Now we would have to bring the map view that we see in the QGIS Canvas to this layer. Click on the Add Map button. This tool can also be access from Layout ‣ Add Map.
 
-![](http://www.qgistutorials.com/en/_images/1116.png)
+![](http://www.qgistutorials.com/en/_images/1216.png)
 
 Once the Add Map button is active, hold the left mouse button and drag a rectangle where you want to insert the map.
 
-![](http://www.qgistutorials.com/en/_images/1213.png)
+![](http://www.qgistutorials.com/en/_images/1315.png)
 
 You will see that the rectangle window will be rendered with the map from the main QGIS canvas. Since we want our map to be covering the full extent of the layout, drag the corners of the rectangle to the edges.
 
-![](http://www.qgistutorials.com/en/_images/1312.png)
+![](http://www.qgistutorials.com/en/_images/1413.png)
 
 The rendered map may not be covering the full extent of our interest area. Click the Move item content button to pan the map in the window and center it in the composer.
 ![](
-http://www.qgistutorials.com/en/_images/1411.png)
+http://www.qgistutorials.com/en/_images/1513.png)
 
 Let us adjust the zoom level for the given map. Click on the Item Properties tab and enter 5000000 for Scale value.
 
-![](http://www.qgistutorials.com/en/_images/1510.png)
+![](http://www.qgistutorials.com/en/_images/1612.png)
 
 Now we will add a North Arrow to the map. Print Composer comes with a nice collection of map-related images - including many types of North Arrows. Click Layout ‣ Add Image.
 
-![](http://www.qgistutorials.com/en/_images/1610.png)
+![](http://www.qgistutorials.com/en/_images/1711.png)
 
 Holding your left mouse button, draw a rectangle on the top-right corner of the map canvas. On the right-hand panel, click on the Item Properties tab and expand the Search directories section and select the North Arrow image of your liking.
 
-![](http://www.qgistutorials.com/en/_images/179.png)
+![](http://www.qgistutorials.com/en/_images/1811.png)
 
 Next, scroll down below and un-check the Background option. This will make the image transparent.
 
-![](http://www.qgistutorials.com/en/_images/189.png)
+![](http://www.qgistutorials.com/en/_images/199.png)
 
 You can drag the North Arrow and move it around in the composer window to a suitable position.
 
