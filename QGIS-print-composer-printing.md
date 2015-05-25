@@ -99,43 +99,43 @@ Next, scroll down below and un-check the Background option. This will make the i
 
 You can drag the North Arrow and move it around in the composer window to a suitable position.
 
-![](http://www.qgistutorials.com/en/_images/197.png)
+![](http://www.qgistutorials.com/en/_images/206.png)
 
 Now we will add a scale bar. Click on Layout ‣ Add Scalebar.
 
-![](http://www.qgistutorials.com/en/_images/204.png)
+![](http://www.qgistutorials.com/en/_images/2112.png)
 
 Click on the layout where you want the scalebar to appear. From the Item Properties tab, choose the Style that fit your requirement. You should also set the transparency by un-cecking the Background option.
 
-![](http://www.qgistutorials.com/en/_images/2110.png)
+![](http://www.qgistutorials.com/en/_images/303.png)
 
 Now we will add a legend to the map. Click on Layout ‣ Add Legend.
 
-![](http://www.qgistutorials.com/en/_images/224.png)
+![](http://www.qgistutorials.com/en/_images/235.png)
 
 Click on the layout where you want the legend to appear. Since our layer list is huge, you will see a big box with all the layers appear. Click on the Item Properties tab and select the layers which we do not want in the legend. Click the - button to remove it from the legend.
 
-![](http://www.qgistutorials.com/en/_images/233.png)
+![](http://www.qgistutorials.com/en/_images/244.png)
 
 For the purpose of this map, we will keep legend information only for the five layers as seen below.
 
-![](http://www.qgistutorials.com/en/_images/243.png)
+![](http://www.qgistutorials.com/en/_images/264.png)
 
 Click on the Edit button and change the display text for the legend items to be more readable.
 
-![](http://www.qgistutorials.com/en/_images/253.png)
+![](http://www.qgistutorials.com/en/_images/303.png)
 
 Now time to label our map. Click on Layout ‣ Add Label.
 
-![](http://www.qgistutorials.com/en/_images/263.png)
+![](http://www.qgistutorials.com/en/_images/3111.png)
 
 Click on the map and draw a box where the label should be. In the Item Properties tab, expand the Label section and enter the text as shown below. We can enter the text as HTML as well. Check the box Render as Html so the composer will interpret the HTML tags.
 
-![](http://www.qgistutorials.com/en/_images/272.png)
+![](http://www.qgistutorials.com/en/_images/324.png)
 
 Once you are satisfied with the map, you can export it as Image, PDF or SVG. For this tutorial, let’s export it as an image. Click Composer ‣ Export as Image.
 
-![](http://www.qgistutorials.com/en/_images/282.png)
+![](http://www.qgistutorials.com/en/_images/342.png)
 
 Save the image in the format of your liking. Below is the exported PNG image.
 
