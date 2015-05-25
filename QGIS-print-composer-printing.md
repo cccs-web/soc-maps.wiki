@@ -83,7 +83,7 @@ http://www.qgistutorials.com/en/_images/1513.png)
 
 Let us adjust the zoom level for the given map. Click on the Item Properties tab and enter 5000000 for Scale value.
 
-![](http://www.qgistutorials.com/en/_images/1612.png)
+![](http://www.qgistutorials.com/en/_images/1315.png)
 
 Now we will add a North Arrow to the map. Print Composer comes with a nice collection of map-related images - including many types of North Arrows. Click Layout ‣ Add Image.
 
