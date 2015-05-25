@@ -103,7 +103,7 @@ You can drag the North Arrow and move it around in the composer window to a suit
 
 Now we will add a scale bar. Click on Layout ‣ Add Scalebar.
 
-![](http://www.qgistutorials.com/en/_images/2112.png)
+![](http://www.qgistutorials.com/en/_images/293.png)
 
 Click on the layout where you want the scalebar to appear. From the Item Properties tab, choose the Style that fit your requirement. You should also set the transparency by un-cecking the Background option.
 
@@ -111,19 +111,15 @@ Click on the layout where you want the scalebar to appear. From the Item Propert
 
 Now we will add a legend to the map. Click on Layout ‣ Add Legend.
 
-![](http://www.qgistutorials.com/en/_images/235.png)
+![](https://lh6.googleusercontent.com/io95g7CWkai_znLf3hCIP2GLcWr2s4imXovcbTV5UXcMqGciwK2pzcvz5JaOKdGDfNnMGVqFcAn4P3RQdLd3Nk2qKvzkrox1ZB-ro0W4yfhaHESX2QM)
 
 Click on the layout where you want the legend to appear. Since our layer list is huge, you will see a big box with all the layers appear. Click on the Item Properties tab and select the layers which we do not want in the legend. Click the - button to remove it from the legend.
 
-![](http://www.qgistutorials.com/en/_images/244.png)
+![](https://lh3.googleusercontent.com/lC5LwmjSSOiPJWifcMI32wCCqaEbDgFnR-EwsBz7ZX5buRIOoMChkswPUBYGKiW1TwcJxEgafFr1niuPio_SvVe3_8rI5mFkE7ifEG65X9jo4Jgv258)
 
 For the purpose of this map, we will keep legend information only for the five layers as seen below.
 
-![](http://www.qgistutorials.com/en/_images/264.png)
-
-Click on the Edit button and change the display text for the legend items to be more readable.
-
-![](http://www.qgistutorials.com/en/_images/303.png)
+![](https://lh5.googleusercontent.com/C2EcqnegmzR_uLJFHiH7GuIWRrxRFTia0xPUyYPZhxYwSYgPF3Pme2XLrRkhMQeZ7tJOw8VwvOiCkJJ7VR3jcKXw5fUigbxnXGLIudRk9_CPR1t5iug)
 
 Now time to label our map. Click on Layout ‣ Add Label.
 
@@ -144,9 +140,8 @@ Save the image in the format of your liking. Below is the exported PNG image.
 <p>Created using Natural Earth data in QGIS</p>
 </div>
 
-![](http://www.qgistutorials.com/en/_images/292.png)
+![](https://lh3.googleusercontent.com/xFd0XjaSRDwJ09s91c0wkwZ9o4XBW5JKmcK_QgxEmTiOKCdWnanr9BGtjGAQFCTsfrDUODAdPk7dQ548On256dhSr16iWc9llWkf_HHk8WrxmUOfC-Q)
 
 ## Licensing
 
 This tutorials is copyright 2013, © [Ujaval Gandhi](https://plus.google.com/+UjavalGandhi). Mr. Gandhi's [website](http://www.qgistutorials.com/)[s](http://qgis.spatialthoughts.com/2012/06/making-maps-for-print-using-qgis.html) reserve no rights for the use and re-use of his tutorial. CCCS assumes his materials follow the same licensing as QGIS, namely [Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA)](http://creativecommons.org/licenses/by-sa/3.0/). 
-
