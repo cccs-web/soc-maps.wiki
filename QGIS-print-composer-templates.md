@@ -1,4 +1,4 @@
-**ACKNOWLEDGEMENT.**  Most of the content of this page derives from the official [QGIS 1.8 Documentation](http://docs.qgis.org/1.8/en/docs/index.html)&mdash;specifically from the a'[Print Composer](http://docs.qgis.org/1.8/en/docs/user_manual/print_composer/print_composer.html)'. QGIS 1.8 content is licensed under [Creative Commons Attribution-ShareAlike 3.0 licence (CC BY-SA)](http://creativecommons.org/licenses/by-sa/3.0/). CCCS adapted the content to suit our purposes. Please see the <a href="#references">full list of references at the end of this article.</a>  We are not affiliated with QGIS, nor with any of the sites linked herein.
+**ACKNOWLEDGEMENT.**  Most of the content of this page derives from the official [QGIS 1.8 Documentation](http://docs.qgis.org/1.8/en/docs/index.html)&mdash;specifically from the '[Print Composer](http://docs.qgis.org/1.8/en/docs/user_manual/print_composer/print_composer.html)'. QGIS 1.8 content is licensed under [Creative Commons Attribution-ShareAlike 3.0 licence (CC BY-SA)](http://creativecommons.org/licenses/by-sa/3.0/). CCCS adapted the content to suit our purposes. Please see the <a href="#references">full list of references at the end of this article.</a>  We are not affiliated with QGIS, nor with any of the sites linked herein.
 
 ---
 
@@ -127,7 +127,8 @@ All Print Composer tools are available in menus and as icons in a toolbar. The t
 </table>
 </div>
 
-The layout can be printed or exported to image formats, Postscript, PDF or to SVG (export to SVG is not working properly with some recent Qt4 versions. You should try and check individual on your system).
+The layout can be printed or exported to image formats, Postscript, PDF or to SVG.
+[Note: export to SVG is not working properly with some recent Qt4 versions. You should try and check individual on your system.]
 
 You can save the layout as template and load it again in another session.
 
